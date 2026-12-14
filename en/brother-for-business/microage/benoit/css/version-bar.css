@@ -15,7 +15,8 @@
 .version-bar__tab.is-current:hover,
 .version-bar__tab.is-current:focus { background: #222; color: #fff; }
 /* Reads as part of the active version tab, just before it. Does nothing yet. */
-.version-bar__download { float: left; padding: 0 16px 0 0; background: #222; font-size: 13px; font-weight: 500; line-height: 36px; color: #999; white-space: nowrap; cursor: pointer; }
+.version-bar__download { float: left; height: 36px; padding: 11px 16px 0 0; background: #222; color: #999; cursor: pointer; }
+.version-bar__download svg { display: block; }
 .version-bar__download:hover { color: #fff; }
 /* Between the partners and the versions */
 .version-bar__divider { float: left; width: 1px; height: 16px; margin: 10px 16px; background: #444; }
@@ -30,6 +31,6 @@
   .version-bar__tab:hover,
   .version-bar__tab:focus { padding: 0 8px; }
   .version-bar__divider { margin: 10px 6px; }
-  .version-bar__word,
-  .version-bar__download { display: none; }
+  .version-bar__word { display: none; }
+  .version-bar__download { padding-right: 8px; }
 }
