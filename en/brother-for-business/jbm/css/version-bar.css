@@ -3,7 +3,8 @@
  *
  * The black bar above the page: one tab per partner, then one tab per version of the design, to
  * switch between them and compare. Kept dark and quiet, so the eye stays on the page. To remove
- * it, delete this file, its <link> and the <nav> in the page.
+ * it, delete this file, js/version-bar.js, and their <link>, <script> and <nav> in
+ * the page.
  */
 .version-bar { background: #000; font-family: Catamaran, sans-serif; }
 .version-bar__tabs { max-width: 1440px; margin: 0 auto; padding: 0 30px; overflow: hidden; }
@@ -14,8 +15,8 @@
 .version-bar__tab.is-current,
 .version-bar__tab.is-current:hover,
 .version-bar__tab.is-current:focus { background: #222; color: #fff; }
-/* Reads as part of the active version tab, just before it. Does nothing yet. */
-.version-bar__download { float: left; height: 36px; padding: 11px 16px 0 0; background: #222; color: #999; cursor: pointer; }
+/* Reads as part of the active version tab, just before it: makes a zip of the page (js/version-bar.js) */
+.version-bar__download { float: left; height: 36px; padding: 0 16px 0 0; border: 0; background: #222; color: #999; line-height: 1; cursor: pointer; }
 .version-bar__download svg { display: block; }
 .version-bar__download:hover { color: #fff; }
 /* Between the partners and the versions */

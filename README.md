@@ -20,6 +20,7 @@ Plain HTML, CSS and jQuery, with no build step. The folder paths are the page ad
 - `css/brotherca-base.css`: **prototype only**. It stands in for the CMS grid and the global styles that brother.ca already provides. Do not ship it.
 - `css/version-bar.css`: **prototype only**. The black bar that switches between the partners and the two versions, with its `<nav>` at the top of the page. Do not ship it.
 - `js/partner-lp.js`: form behaviour, equal heights and smooth scrolling. Needs jQuery only.
+- `js/version-bar.js`: **prototype only**. The download icon of the black bar: on click, it makes a zip of the page on display, without the bar and with only the files the page uses. Do not ship it.
 - `assets/`: logos and images.
 
 ## Good to know
@@ -35,5 +36,3 @@ Serve the repository with any static server:
 ```
 npx serve .
 ```
-
-Opened straight from the disk, the pages lose their "Business Ready" headline: browsers block its mask image on `file://` addresses.
