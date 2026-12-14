@@ -27,6 +27,10 @@
   <div class="version-bar__tabs">
     <a class="version-bar__tab" href="../index.html">Sergiy's Version</a>
     <a class="version-bar__tab is-current" href="index.html" aria-current="page">Benoit's Version</a>
+    <!-- Hides the bar until the page is reloaded; the reload then starts at the top, where the bar is -->
+    <button class="version-bar__close" type="button" aria-label="Hide this bar" onclick="history.scrollRestoration = 'manual'; document.querySelector('.version-bar').style.display = 'none'">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg>
+    </button>
   </div>
 </nav>
 

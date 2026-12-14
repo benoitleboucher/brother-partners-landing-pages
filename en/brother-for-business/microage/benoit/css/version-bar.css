@@ -13,10 +13,11 @@
 .version-bar__tab.is-current,
 .version-bar__tab.is-current:hover,
 .version-bar__tab.is-current:focus { background: #222; color: #fff; }
+/* The X: its box is larger than the icon, which lines up with the right margin of the page */
+.version-bar__close { float: right; width: 36px; height: 36px; margin-right: -12px; padding: 0; border: 0; background: none; color: #999; line-height: 1; cursor: pointer; }
+.version-bar__close:hover { color: #fff; }
+.version-bar__close svg { display: block; margin: 0 auto; }
 
 @media only screen and (max-width: 767px) {
   .version-bar__tabs { padding: 0 15px; }
-  .version-bar__tab,
-  .version-bar__tab:hover,
-  .version-bar__tab:focus { width: 50%; padding: 0 5px; text-align: center; }
 }
