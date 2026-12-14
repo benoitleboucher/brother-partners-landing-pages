@@ -58,9 +58,11 @@
 /* ---------- Header: the two logos, in white, on navy ---------- */
 .bpp-band--header { background: #071956; }
 .bpp-header { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: center; -ms-flex-align: center; align-items: center; height: 88px; }
-.bpp-logos { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: center; -ms-flex-align: center; align-items: center; }
+.bpp-logos { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: center; -ms-flex-align: center; align-items: center; height: 100%; }
 .bpp .bpp-logos__brother { width: 130px; height: 48px; }
 .bpp .bpp-logos__partner { width: 139px; height: 44px; }
+/* a partner logo drawn as a flag (MicroAge) hangs from the top of the header */
+.bpp .bpp-logos__partner--flag { -ms-flex-item-align: start; align-self: flex-start; width: 96px; height: 72px; margin-left: 3px; }
 .bpp-logos__divider { display: block; width: 1px; height: 40px; margin: 0 28px; background: rgba(255, 255, 255, 0.3); }
 
 /* ---------- Hero: text on 7 columns, printer on 5 ---------- */
@@ -227,6 +229,7 @@
   .bpp-header { height: 72px; }
   .bpp .bpp-logos__brother { width: 114px; height: 42px; }
   .bpp .bpp-logos__partner { width: 120px; height: 38px; }
+  .bpp .bpp-logos__partner--flag { width: 79px; height: 59px; margin-left: 2px; }
   .bpp-logos__divider { height: 34px; margin: 0 22px; }
 
   .bpp-band--hero { background-position: right 40px, -33% 40px, 0 0; background-size: 76% 270px, 76% 270px, auto; background-image: url("../assets/speed-lines.svg"), url("../assets/speed-lines.svg"), radial-gradient(circle 380px at 50% 240px, #D0EFFF 0%, #8FD7FF 100%); }
@@ -275,6 +278,7 @@
   .bpp-header { height: 64px; }
   .bpp .bpp-logos__brother { width: 92px; height: 34px; }
   .bpp .bpp-logos__partner { width: 95px; height: 30px; }
+  .bpp .bpp-logos__partner--flag { width: 70px; height: 52px; margin-left: 2px; }
   .bpp-logos__divider { height: 28px; margin: 0 14px; }
 
   .bpp-band--hero { background-position: right 0 bottom 7.5vw, left 191% bottom 7.5vw, 0 0; background-size: 155% 70vw, 155% 70vw, auto; background-image: url("../assets/speed-lines.svg"), url("../assets/speed-lines.svg"), radial-gradient(circle 372px at 50% 260px, #D0EFFF 0%, #8FD7FF 100%); }
