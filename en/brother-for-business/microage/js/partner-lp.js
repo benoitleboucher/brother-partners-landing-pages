@@ -1,5 +1,5 @@
 /*
- * Brother Preferred Partner landing page ("old tech" version for brother.ca).
+ * Brother Preferred Partner landing page, HTML version for brother.ca.
  *
  * Needs jQuery only (brother.ca loads 3.7.1). On brother.ca, jQuery is not exposed as `$`
  * and scripts are RequireJS modules, so this file would be wrapped as:
