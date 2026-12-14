@@ -2,12 +2,12 @@
 
 HTML prototypes of the landing pages for Brother Preferred Partners (resellers), one folder per partner:
 
-| Partner | Page |
-| --- | --- |
-| JBM Technology Solutions | `en/brother-for-business/jbm/` |
-| MicroAge | `en/brother-for-business/microage/` |
+| Partner | Folder | Online |
+| --- | --- | --- |
+| JBM Technology Solutions | `en/brother-for-business/jbm/` | [jbm](https://brother-partners-landing-pages.pages.dev/en/brother-for-business/jbm/) |
+| MicroAge | `en/brother-for-business/microage/` | [microage](https://brother-partners-landing-pages.pages.dev/en/brother-for-business/microage/) |
 
-Plain HTML, CSS and jQuery, with no build step. The folder paths are the page addresses once the repository is hosted. All links are relative, so each folder also works on its own.
+Plain HTML, CSS and jQuery, with no build step. The folder paths are the page addresses: Cloudflare Pages puts every push to `main` online. All links are relative, so each folder also works on its own.
 
 ## What is in a page folder
 
