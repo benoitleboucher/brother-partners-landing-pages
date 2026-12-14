@@ -145,11 +145,7 @@
   }
 
   function init() {
-    // placeholder links (Privacy, Terms, FR) do nothing for now
-    $('.bpp').on('click', '.bpp-dead-link', function (event) { event.preventDefault(); });
-
     initAnchors();
-
     initForm();
     syncHeights();
     $(window).on('load resize orientationchange', syncHeights);

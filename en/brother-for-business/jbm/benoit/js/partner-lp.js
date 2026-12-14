@@ -11,7 +11,8 @@
  *      neighbours (the CMS grid uses floats, which cannot do that on their own);
  *   2. runs the contact form. PROTOTYPE: the form validates and shows the thank-you
  *      message, but sends nothing anywhere;
- *   3. scrolls smoothly to in-page anchors ("Contact Us", "See the benefits").
+ *   3. scrolls smoothly to in-page anchors ("Contact Us", "See the benefits");
+ *   4. shows the rest of the consent text, or only its first two lines (Show More / Show Less).
  */
 (function (window, $) {
   'use strict';
@@ -144,13 +145,18 @@
     });
   }
 
+  /* ---------- 4. Show More / Show Less on the consent text ---------- */
+  function initConsentText() {
+    $('#bpp-consent-more').on('click', function () {
+      var isShort = $(this).closest('.bpp-consent').toggleClass('is-short').hasClass('is-short');
+      $(this).text(isShort ? 'Show More' : 'Show Less').attr('aria-expanded', String(!isShort));
+    });
+  }
+
   function init() {
-    // placeholder links (Privacy, Terms, FR) do nothing for now
-    $('.bpp').on('click', '.bpp-dead-link', function (event) { event.preventDefault(); });
-
     initAnchors();
-
     initForm();
+    initConsentText();
     syncHeights();
     $(window).on('load resize orientationchange', syncHeights);
     if (document.fonts && document.fonts.ready) { document.fonts.ready.then(syncHeights); }

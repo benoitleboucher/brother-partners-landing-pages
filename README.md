@@ -25,7 +25,6 @@ Plain HTML, CSS and jQuery, with no build step. The folder paths are the page ad
 ## Good to know
 
 - **The contact form is simulated**: it validates and shows the thank-you message, but sends nothing.
-- The "Privacy Policy" link in the form is not linked yet.
 - Every page carries a `noindex` tag.
 - The partner pages share the same design: only the name, the logo and the contact details change. In each version, the MicroAge page is generated from the JBM page, so a design or copy change has to start from the JBM page and reach both.
 

@@ -162,8 +162,15 @@
 .bpp-radio__input:checked + .bpp-radio__dot:after { display: block; }
 
 .bpp-consent { position: relative; margin-top: 8px; padding-left: 32px; }
-.bpp .bpp-consent label { font-size: 14px; font-weight: 700; line-height: 1.45; color: #1D2021; cursor: pointer; }
-/* "Privacy Policy": brand blue, underlined on hover, as links are on brother.ca */
+.bpp .bpp-consent label { padding-top: 1px; font-size: 12px; font-weight: 400; line-height: 1.45; color: #1D2021; cursor: pointer; }
+.bpp-consent label span { display: block; }
+.bpp-consent label span + span { margin-top: 8px; }
+/* Shortened: only the first two lines, until "Show More" (max-height: for browsers without line-clamp) */
+.bpp-consent.is-short label span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-height: 2.9em; overflow: hidden; }
+.bpp-consent.is-short label span + span { display: none; }
+.bpp .bpp-consent__more { display: block; margin: 4px 0 0; padding: 0; border: 0; background: none; font-size: 12px; font-weight: 400; line-height: 1.45; color: #00529C; cursor: pointer; }
+.bpp .bpp-consent__more:hover { text-decoration: underline; }
+/* "privacy policy": brand blue, underlined on hover, as links are on brother.ca */
 .bpp .bpp-consent a { color: #00529C; }
 .bpp .bpp-consent a:hover { color: #00529C; text-decoration: underline; }
 .bpp .bpp-consent__input { position: absolute; left: 0; top: 0; width: 20px; height: 20px; margin: 0; opacity: 0; cursor: pointer; }
