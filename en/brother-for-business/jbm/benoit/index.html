@@ -23,10 +23,14 @@
 <body class="mz-staticpages partner-landing">
 
 <!-- Prototype only: not part of the page -->
-<nav class="version-bar" aria-label="Versions of this page">
+<nav class="version-bar" aria-label="Partners and versions of this page">
   <div class="version-bar__tabs">
-    <a class="version-bar__tab" href="../index.html">Sergiy's Version</a>
-    <a class="version-bar__tab is-current" href="index.html" aria-current="page">Benoit's Version</a>
+    <a class="version-bar__tab is-current" data-partner="jbm" href="index.html" aria-current="page">JBM</a>
+    <a class="version-bar__tab" data-partner="microage" href="../../microage/benoit/index.html">MicroAge</a>
+    <span class="version-bar__divider"></span>
+    <a class="version-bar__tab" href="../index.html">Sergiy's<span class="version-bar__word"> Version</span></a>
+    <a class="version-bar__tab is-current" href="index.html" aria-current="page">Benoit's<span class="version-bar__word"> Version</span></a>
+    <span class="version-bar__download">Download</span>
     <!-- Hides the bar until the page is reloaded; the reload then starts at the top, where the bar is -->
     <button class="version-bar__close" type="button" aria-label="Hide this bar" onclick="history.scrollRestoration = 'manual'; document.querySelector('.version-bar').style.display = 'none'">
       <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg>
