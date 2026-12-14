@@ -26,8 +26,10 @@
 .bpp svg { display: block; flex-shrink: 0; }
 
 /* ---------- Page frame ---------- */
-/* The coloured bands (hero, contact, footer) run the full width of the screen. Their content stays
-   on the grid below: on screens wider than 1440px it stops there and stays centred. */
+/* The hero and the footer run the full width of the screen. Their content stays on the grid below:
+   on screens wider than 1440px it stops there and stays centred. The contact band is never wider
+   than 1440px, like the content of brother.ca's own pages. */
+.bpp-band--contact { max-width: 1440px; margin-left: auto; margin-right: auto; }
 /* Bootstrap's 12-column grid: 30px margins and 30px gutters from 768px up, so 1380px of content
    at 1440px. The drop zone pulls 15px each side and every widget pads 15px back: that is the
    30px gutter between the CMS columns, which have no gutter of their own. */
