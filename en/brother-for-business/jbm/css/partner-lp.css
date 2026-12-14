@@ -65,7 +65,10 @@
 .bpp-logos__divider { display: block; width: 1px; height: 40px; margin: 0 28px; background: rgba(255, 255, 255, 0.3); }
 
 /* ---------- Hero: text on 7 columns, printer on 5 ---------- */
-.bpp-band--hero { overflow: hidden; background-color: #8ED7FF; background-image: url("../assets/speed-lines.svg"), radial-gradient(circle 682px at 50% 352px, #D0EFFF 0%, #8FD7FF 100%); background-repeat: no-repeat, no-repeat; background-position: right -15px, 0 0; background-size: 80% 520px, auto; }
+/* The speed lines are drawn twice: one set comes out on the right of the printer and runs to the
+   edge of the band, the same set moved to the left comes out on its left. The printer hides where
+   the second set ends (about 68% of the band on desktop and tablet, half of it on mobile). */
+.bpp-band--hero { overflow: hidden; background-color: #8ED7FF; background-image: url("../assets/speed-lines.svg"), url("../assets/speed-lines.svg"), radial-gradient(circle 682px at 50% 352px, #D0EFFF 0%, #8FD7FF 100%); background-repeat: no-repeat, no-repeat, no-repeat; background-position: right -15px, -57% -15px, 0 0; background-size: 80% 520px, 80% 520px, auto; }
 .bpp-hero__text { padding-top: 74px; padding-bottom: 69px; }
 .bpp .bpp-hero__title { margin: -0.2em 0 -0.3em -0.06em; padding: 0.2em 0 0.3em; font-size: 146px; font-weight: 800; line-height: 0.8; letter-spacing: 0.02em; white-space: nowrap; color: #1A366E; -webkit-mask-image: url("../assets/headline-mask.svg"); mask-image: url("../assets/headline-mask.svg"); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: 4.941em 2.779em; mask-size: 4.941em 2.779em; -webkit-mask-position: -0.2993em -0.2856em; mask-position: -0.2993em -0.2856em; }
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
@@ -151,9 +154,7 @@
 .bpp .bpp-choice legend { display: block; float: left; width: 100%; margin: 0 0 8px; padding: 0; border: 0; font-size: 12px; font-weight: 700; line-height: 17px; color: #777; }
 .bpp-radio { position: relative; clear: both; padding-left: 30px; }
 .bpp-radio + .bpp-radio { margin-top: 10px; }
-.bpp .bpp-radio label { margin: 0; font-size: 16px; font-weight: 400; line-height: 22px; color: #000; cursor: pointer; }
-.bpp .bpp-radio__title { display: block; font-weight: 500; }
-.bpp .bpp-radio__desc { display: block; font-size: 14px; line-height: 20px; color: #535859; }
+.bpp .bpp-radio label { margin: 0; font-size: 16px; font-weight: 500; line-height: 22px; color: #000; cursor: pointer; }
 .bpp .bpp-radio__input { position: absolute; left: 0; top: 1px; width: 20px; height: 20px; margin: 0; opacity: 0; cursor: pointer; }
 .bpp-radio__dot { position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border: 1px solid #A6A6A6; border-radius: 50%; background: #fff; pointer-events: none; }
 .bpp-radio__dot:after { content: ""; display: none; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #0E1A70; }
@@ -193,13 +194,9 @@
 .bpp-band--footer { background: #071956; color: #fff; }
 .bpp-footer { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: center; -ms-flex-align: center; align-items: center; -webkit-box-pack: justify; -ms-flex-pack: justify; justify-content: space-between; min-height: 80px; }
 .bpp .bpp-footer__logo { width: 87px; height: 32px; }
-.bpp-footer__links { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: center; -ms-flex-align: center; align-items: center; font-size: 15px; font-weight: 500; line-height: 1.35; }
+.bpp-footer__links { font-size: 15px; font-weight: 500; line-height: 1.35; }
 .bpp .bpp-footer__links a { color: rgba(255, 255, 255, 0.85); }
 .bpp .bpp-footer__links a:hover { color: #fff; text-decoration: underline; }
-.bpp .bpp-footer__links > a { margin-right: 28px; }
-.bpp-footer__sep { display: block; width: 1px; height: 16px; margin-right: 28px; background: rgba(255, 255, 255, 0.3); }
-.bpp-footer__slash { margin: 0 6px; color: rgba(255, 255, 255, 0.4); }
-.bpp .bpp-footer__links a.bpp-footer__alt { color: rgba(255, 255, 255, 0.6); }
 
 /* ==========================================================================
    981px to 1199px: same columns, smaller headline and printer
@@ -222,7 +219,7 @@
   .bpp .bpp-logos__partner { width: 120px; height: 38px; }
   .bpp-logos__divider { height: 34px; margin: 0 22px; }
 
-  .bpp-band--hero { background-position: right 74px, 0 0; background-size: 76% 270px, auto; background-image: url("../assets/speed-lines.svg"), radial-gradient(circle 380px at 50% 240px, #D0EFFF 0%, #8FD7FF 100%); }
+  .bpp-band--hero { background-position: right 40px, -33% 40px, 0 0; background-size: 76% 270px, 76% 270px, auto; background-image: url("../assets/speed-lines.svg"), url("../assets/speed-lines.svg"), radial-gradient(circle 380px at 50% 240px, #D0EFFF 0%, #8FD7FF 100%); }
   .bpp-hero__text { padding-top: 62px; padding-bottom: 48px; }
   .bpp .bpp-hero__title { margin-left: 0; font-size: 84px; letter-spacing: 0; -webkit-mask-size: 4.624em 2.601em; mask-size: 4.624em 2.601em; -webkit-mask-position: -0.2806em -0.2618em; mask-position: -0.2806em -0.2618em; }
   .bpp-hero__lead { margin-top: 30px !important; font-size: 17px; }
@@ -270,7 +267,7 @@
   .bpp .bpp-logos__partner { width: 95px; height: 30px; }
   .bpp-logos__divider { height: 28px; margin: 0 14px; }
 
-  .bpp-band--hero { background-position: right bottom, 0 0; background-size: 155% 72vw, auto; background-image: url("../assets/speed-lines.svg"), radial-gradient(circle 372px at 50% 260px, #D0EFFF 0%, #8FD7FF 100%); }
+  .bpp-band--hero { background-position: right 0 bottom 7.5vw, left 191% bottom 7.5vw, 0 0; background-size: 155% 70vw, 155% 70vw, auto; background-image: url("../assets/speed-lines.svg"), url("../assets/speed-lines.svg"), radial-gradient(circle 372px at 50% 260px, #D0EFFF 0%, #8FD7FF 100%); }
   .bpp-hero__text { padding-top: 48px; padding-bottom: 0; }
   .bpp .bpp-hero__title { margin-left: 0; font-size: 21.5vw; letter-spacing: 0; -webkit-mask-size: 4.624em 2.601em; mask-size: 4.624em 2.601em; -webkit-mask-position: -0.28em -0.2655em; mask-position: -0.28em -0.2655em; }
   .bpp-hero__lead { max-width: none; margin-top: 12px !important; font-size: 17px; }
@@ -313,9 +310,7 @@
 
   .bpp-footer { display: block; padding: 28px 0; text-align: center; }
   .bpp .bpp-footer__logo { width: 82px; height: 30px; }
-  .bpp-footer__links { -webkit-box-pack: center; -ms-flex-pack: center; justify-content: center; margin-top: 16px; }
-  .bpp .bpp-footer__links > a { margin-right: 24px; }
-  .bpp-footer__sep { margin-right: 24px; }
+  .bpp-footer__links { margin-top: 16px; }
 }
 
 /* Larger phones and small tablets in the stacked layout: cap the headline */
