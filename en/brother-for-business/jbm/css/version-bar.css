@@ -1,0 +1,22 @@
+/*
+ * PROTOTYPE ONLY. Do not ship this file to brother.ca.
+ *
+ * The black bar above the page, with one tab per version of the design, to switch between
+ * them and compare. Kept dark and quiet, so the eye stays on the page. To remove it, delete this file, its <link> and the <nav> in the page.
+ */
+.version-bar { background: #000; font-family: Catamaran, sans-serif; }
+.version-bar__tabs { max-width: 1440px; margin: 0 auto; padding: 0 30px; overflow: hidden; }
+.version-bar__tab,
+.version-bar__tab:hover,
+.version-bar__tab:focus { float: left; padding: 0 16px; font-size: 13px; font-weight: 500; line-height: 36px; color: #999; text-decoration: none; white-space: nowrap; }
+.version-bar__tab:hover { color: #fff; }
+.version-bar__tab.is-current,
+.version-bar__tab.is-current:hover,
+.version-bar__tab.is-current:focus { background: #222; color: #fff; }
+
+@media only screen and (max-width: 767px) {
+  .version-bar__tabs { padding: 0 15px; }
+  .version-bar__tab,
+  .version-bar__tab:hover,
+  .version-bar__tab:focus { width: 50%; padding: 0 5px; text-align: center; }
+}

@@ -1,0 +1,325 @@
+/*
+ * Brother Preferred Partner landing page, HTML version for brother.ca.
+ *
+ * Written to live inside brother.ca's Kibo storefront:
+ *   - every rule is scoped under .bpp, and resets what the site's global CSS would impose;
+ *   - plain CSS only: no custom properties, no calc(), min(), max() or clamp(), so the
+ *     file can be pasted into the theme's LESS stylesheet without being re-evaluated;
+ *   - the page layout itself comes from the CMS 12-column grid (mz-cms-col-N-12),
+ *     which stacks below 768px. The media queries below follow the site's own
+ *     breakpoints: up to 767px, 768 to 980px, 981 to 1199px, 1200px and up;
+ *   - font weights are limited to the ones brother.ca serves for Catamaran: 400, 500, 700, 800;
+ *   - square corners everywhere, like Brother's Canadian brand: no border-radius, except the
+ *     round radio buttons, which keep their standard shape so they don't read as checkboxes.
+ */
+
+/* ---------- Scope and resets ---------- */
+.bpp { font-family: Catamaran, sans-serif; font-size: 17px; line-height: 1.5; font-weight: 400; color: #1D2021; background: #fff; -webkit-font-smoothing: antialiased; }
+.bpp *, .bpp *:before, .bpp *:after { -webkit-box-sizing: border-box; box-sizing: border-box; }
+.bpp h1, .bpp h2, .bpp h3, .bpp p, .bpp ul, .bpp li, .bpp address, .bpp label { margin: 0; padding: 0; }
+.bpp h1, .bpp h2, .bpp h3 { font-family: Catamaran, sans-serif; color: inherit; }
+.bpp ul { list-style: none; }
+.bpp address { font-style: normal; line-height: inherit; }
+.bpp img { max-width: 100%; border: 0; vertical-align: middle; }
+.bpp a, .bpp a:hover, .bpp a:focus { color: inherit; text-decoration: none; }
+.bpp label { display: block; max-width: none; font-weight: 500; }
+.bpp svg { display: block; flex-shrink: 0; }
+
+/* ---------- Page frame ---------- */
+/* Like the content of brother.ca's own pages, the coloured bands (hero, contact, footer) are never
+   wider than 1440px: on larger screens they stop there and stay centred. */
+.bpp-band--hero, .bpp-band--contact, .bpp-band--footer { max-width: 1440px; margin-left: auto; margin-right: auto; }
+/* Bootstrap's 12-column grid: 30px margins and 30px gutters from 768px up, so 1380px of content
+   at 1440px. The drop zone pulls 15px each side and every widget pads 15px back: that is the
+   30px gutter between the CMS columns, which have no gutter of their own. */
+.bpp-container { max-width: 1440px; margin: 0 auto; padding: 0 30px; }
+/* The hero alone has 40px margins, so its two columns sit 10px
+   inside the grid of the rest of the page. On mobile it keeps the 15px of the other sections. */
+.bpp-band--hero .bpp-container { padding: 0 40px; }
+.bpp-zone { margin: 0 -15px; }
+/* An empty CMS column has no height, so the floats around it would ignore it: like Bootstrap's
+   columns, every column is at least 1px tall, so an empty one keeps its place (contact section). */
+.bpp [class*='mz-cms-col-'] { min-height: 1px; }
+/* sections that receive focus after an in-page link (see partner-lp.js) */
+.bpp-band[tabindex="-1"]:focus { outline: none; }
+.bpp-widget { padding: 0 15px; }
+
+/* ---------- Shared pieces ---------- */
+.bpp-eyebrow { font-size: 14px; font-weight: 700; line-height: 1.3; letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* Primary button. On hover the colours swap: white background, navy label and 1px navy border.
+   The border is 1px in both states, so the button keeps its size when it changes. */
+.bpp .bpp-btn { display: inline-block; height: 52px; padding: 0 33px; border: 1px solid #071956; border-radius: 0; background: #071956; color: #fff; font-family: Catamaran, sans-serif; font-size: 17px; font-weight: 700; line-height: 50px; text-align: center; white-space: nowrap; cursor: pointer; -webkit-transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+.bpp .bpp-btn:hover { background: #fff; border-color: #071956; color: #071956; }
+.bpp .bpp-btn[disabled], .bpp .bpp-btn[disabled]:hover { background: #071956; border-color: #071956; color: #fff; opacity: 0.7; cursor: progress; }
+/* Outline button on navy ("Visit JBM website"): 1px white border, like the primary button's */
+.bpp .bpp-btn--inverse { background: transparent; border-color: #fff; color: #fff; }
+.bpp .bpp-btn--inverse:hover { background: #fff; border-color: #fff; color: #071956; }
+
+/* ---------- Header: the two logos, in white, on navy ---------- */
+.bpp-band--header { background: #071956; }
+.bpp-header { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: center; -ms-flex-align: center; align-items: center; height: 88px; }
+.bpp-logos { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: center; -ms-flex-align: center; align-items: center; }
+.bpp .bpp-logos__brother { width: 130px; height: 48px; }
+.bpp .bpp-logos__partner { width: 139px; height: 44px; }
+.bpp-logos__divider { display: block; width: 1px; height: 40px; margin: 0 28px; background: rgba(255, 255, 255, 0.3); }
+
+/* ---------- Hero: text on 7 columns, printer on 5 ---------- */
+.bpp-band--hero { overflow: hidden; background-color: #8ED7FF; background-image: url("../assets/speed-lines.svg"), radial-gradient(circle 682px at 50% 352px, #D0EFFF 0%, #8FD7FF 100%); background-repeat: no-repeat, no-repeat; background-position: right -15px, 0 0; background-size: 80% 520px, auto; }
+.bpp-hero__text { padding-top: 74px; padding-bottom: 69px; }
+.bpp .bpp-hero__title { margin: -0.2em 0 -0.3em -0.06em; padding: 0.2em 0 0.3em; font-size: 146px; font-weight: 800; line-height: 0.8; letter-spacing: 0.02em; white-space: nowrap; color: #1A366E; -webkit-mask-image: url("../assets/headline-mask.svg"); mask-image: url("../assets/headline-mask.svg"); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: 4.941em 2.779em; mask-size: 4.941em 2.779em; -webkit-mask-position: -0.2993em -0.2856em; mask-position: -0.2993em -0.2856em; }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .bpp .bpp-hero__title { background-image: linear-gradient(90deg, #1A366E 3.6%, #205B8F 96%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+}
+/* 22px Medium with a 110% line height; 17px on tablet and mobile (rules below), still Medium at 110% */
+.bpp-hero__lead { max-width: 621px; margin-top: 33px !important; font-size: 22px; font-weight: 500; line-height: 1.1; color: rgba(7, 25, 86, 0.85); }
+.bpp-hero__cta { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: center; -ms-flex-align: center; align-items: center; margin-top: 32px; }
+.bpp-hero__call { margin-left: 24px !important; font-weight: 700; color: #071956; }
+.bpp .bpp-hero__call a:hover { text-decoration: underline; }
+/* The printer stands on the bottom edge of the band. partner-lp.js sets the height of this box
+   to the height of the text column; the heights below are the fallback without JavaScript.
+   A printer taller than the box is cropped at the bottom, a shorter one sits on the bottom. */
+.bpp-hero__visual { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-orient: vertical; -webkit-box-direction: normal; -ms-flex-direction: column; flex-direction: column; height: 526px; margin-top: 28px; overflow: hidden; }
+.bpp .bpp-hero__visual img { display: block; width: 100%; height: auto; margin-top: auto; -ms-flex-negative: 0; flex-shrink: 0; }
+
+/* ---------- Advantages: 4 + 4 + 4 columns ---------- */
+.bpp-band--advantages { padding: 96px 0 56px; background: #fff; }
+.bpp-section-head { text-align: center; }
+.bpp-section-head .bpp-eyebrow { color: #00529C; }
+.bpp .bpp-section-head h2 { margin-top: 16px; font-size: 44px; font-weight: 800; line-height: 1.1; color: #071956; }
+.bpp-section-head__bar { display: block; width: 56px; height: 4px; margin: 16px auto 0; background: #FF8B00; }
+/* bottom padding leaves room for the card shadow, which the CMS column would otherwise clip */
+.bpp-card-widget { padding-top: 56px; padding-bottom: 48px; }
+/* The CMS column clips its content (overflow: hidden), and the gutter is only 15px each side:
+   the shadow has to stay within 15px sideways or it shows a hard vertical edge. */
+.bpp-card { padding: 36px 36px 40px; border: 1px solid rgba(7, 25, 86, 0.1); background: #fff; -webkit-box-shadow: 0 12px 14px -2px rgba(7, 25, 86, 0.1); box-shadow: 0 12px 14px -2px rgba(7, 25, 86, 0.1); }
+.bpp-card__icon { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: center; -ms-flex-align: center; align-items: center; -webkit-box-pack: center; -ms-flex-pack: center; justify-content: center; width: 64px; height: 64px; margin-bottom: 28px; background: rgba(97, 182, 228, 0.2); color: #00529C; }
+.bpp-card .bpp-eyebrow { color: #00529C; }
+.bpp .bpp-card h3 { margin-top: 4px; font-size: 26px; font-weight: 700; line-height: 1.2; color: #071956; }
+.bpp .bpp-card p.bpp-card__body { margin-top: 12px; color: #535859; }
+
+/* ---------- Contact: form on 7 columns (pushed right), partner on 5 ---------- */
+.bpp-band--contact { padding: 96px 0 40px; background-color: #091B58; background-image: linear-gradient(100deg, #091B58 0%, #07508E 100%); }
+.bpp-partner { padding-top: 48px; padding-bottom: 48px; color: #fff; }
+.bpp .bpp-partner__logo { display: block; width: 227px; height: 72px; }
+.bpp-partner .bpp-eyebrow { margin-top: 32px !important; color: #61B6E4; }
+.bpp .bpp-partner h2 { margin-top: 12px; font-size: 44px; font-weight: 800; line-height: 1.1; color: #fff; }
+.bpp .bpp-partner__blurb { margin-top: 12px; color: rgba(255, 255, 255, 0.8); }
+.bpp .bpp-details { margin-top: 32px; }
+.bpp .bpp-details li { position: relative; padding-left: 32px; font-weight: 700; color: #fff; }
+.bpp .bpp-details li + li { margin-top: 14px; }
+.bpp .bpp-details svg { position: absolute; left: 0; top: 3px; color: #61B6E4; }
+.bpp .bpp-details a:hover { text-decoration: underline; }
+.bpp-details__br { display: none; }
+.bpp .bpp-partner .bpp-btn { margin-top: 32px; }
+
+/* "See the benefits": a show-more link, centred under both columns, down to the advantages */
+.bpp-more-widget { text-align: center; }
+.bpp .bpp-more { display: inline-block; padding: 8px 16px; color: #fff; font-size: 17px; font-weight: 700; line-height: 1.3; }
+.bpp .bpp-more:hover { color: #fff; text-decoration: underline; }
+.bpp .bpp-more svg { margin: 6px auto 0; }
+
+.bpp-form-widget { padding-bottom: 48px; }
+.bpp-form { padding: 48px; background: #fff; -webkit-box-shadow: 0 18px 15px -3px rgba(0, 0, 0, 0.3); box-shadow: 0 18px 15px -3px rgba(0, 0, 0, 0.3); }
+/* The form follows brother.ca's own "Find a local reseller near you" form (brother.ca/en/business-printers):
+   #0E1A70 heading, medium intro, small grey bold labels, 38px fields with a 1px #A6A6A6 border.
+   Heading and intro sizes come from the mockups: heading ExtraBold 38px on
+   desktop, 32px on tablet, 24px on mobile; intro 20px / 24px (brother.ca's is 22px / 28px). */
+.bpp .bpp-form h2 { font-size: 38px; font-weight: 800; line-height: 1.1; color: #0E1A70; }
+.bpp .bpp-form__intro { margin-top: 12px; font-size: 20px; font-weight: 500; line-height: 24px; color: #000; }
+.bpp-alert { display: none; position: relative; margin-top: 28px; padding: 12px 16px 12px 46px; border: 1px solid #C62828; background: #FDECEC; color: #C62828; font-size: 15px; font-weight: 500; line-height: 1.35; }
+.bpp-alert svg { position: absolute; left: 16px; top: 12px; }
+.bpp-alert.is-visible { display: block; }
+.bpp-fields { margin: 28px -10px 0; }
+.bpp-fields:after { content: ""; display: table; clear: both; }
+.bpp-field { float: left; width: 50%; padding: 0 10px 12px; }
+.bpp-field--full { width: 100%; }
+.bpp .bpp-field label { margin-bottom: 5px; font-size: 12px; font-weight: 700; line-height: 17px; color: #777; }
+.bpp .bpp-input { display: block; width: 100%; height: 38px; padding: 4px 6px 4px 10px; border: 1px solid #A6A6A6; border-radius: 0; background: #fff; -webkit-box-shadow: none; box-shadow: none; color: #000; font-family: Catamaran, sans-serif; font-size: 16px; font-weight: 400; line-height: 22px; outline: none; -webkit-appearance: none; appearance: none; }
+.bpp textarea.bpp-input { height: 110px; padding: 8px 10px; resize: vertical; }
+/* brother.ca's placeholder is nearly black (#111). Ours are example values ("Jane", "Doe"),
+   so they stay grey to not look already filled in. */
+.bpp .bpp-input::-webkit-input-placeholder { color: #111; }
+.bpp .bpp-input::-moz-placeholder { color: #111; opacity: 1; }
+.bpp .bpp-input::placeholder { color: #111; opacity: 1; }
+.bpp .bpp-field.has-error .bpp-input { border-color: #C62828; -webkit-box-shadow: inset 0 0 0 1px #C62828; box-shadow: inset 0 0 0 1px #C62828; }
+.bpp-error { display: none; margin-top: 6px !important; font-size: 14px; line-height: 1.45; color: #C62828; }
+.has-error .bpp-error { display: block; }
+
+/* Radio group. The fieldset and legend reset the site's Bootstrap styles (border, 21px legend). */
+.bpp fieldset.bpp-choice { min-width: 0; margin: 0; border: 0; }
+.bpp .bpp-choice legend { display: block; float: left; width: 100%; margin: 0 0 8px; padding: 0; border: 0; font-size: 12px; font-weight: 700; line-height: 17px; color: #777; }
+.bpp-radio { position: relative; clear: both; padding-left: 30px; }
+.bpp-radio + .bpp-radio { margin-top: 10px; }
+.bpp .bpp-radio label { margin: 0; font-size: 16px; font-weight: 400; line-height: 22px; color: #000; cursor: pointer; }
+.bpp .bpp-radio__title { display: block; font-weight: 500; }
+.bpp .bpp-radio__desc { display: block; font-size: 14px; line-height: 20px; color: #535859; }
+.bpp .bpp-radio__input { position: absolute; left: 0; top: 1px; width: 20px; height: 20px; margin: 0; opacity: 0; cursor: pointer; }
+.bpp-radio__dot { position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border: 1px solid #A6A6A6; border-radius: 50%; background: #fff; pointer-events: none; }
+.bpp-radio__dot:after { content: ""; display: none; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #0E1A70; }
+.bpp-radio__input:checked + .bpp-radio__dot { border-color: #0E1A70; }
+.bpp-radio__input:checked + .bpp-radio__dot:after { display: block; }
+.bpp-choice.has-error .bpp-radio__dot { border: 2px solid #C62828; }
+
+.bpp-consent { position: relative; margin-top: 8px; padding-left: 32px; }
+.bpp .bpp-consent label { font-size: 14px; font-weight: 700; line-height: 1.45; color: #1D2021; cursor: pointer; }
+/* "Privacy Policy": brand blue, underlined on hover, as links are on brother.ca */
+.bpp .bpp-consent a { color: #00529C; }
+.bpp .bpp-consent a:hover { color: #00529C; text-decoration: underline; }
+.bpp .bpp-consent__input { position: absolute; left: 0; top: 0; width: 20px; height: 20px; margin: 0; opacity: 0; cursor: pointer; }
+.bpp-consent__box { position: absolute; left: 0; top: 0; width: 20px; height: 20px; border: 1px solid #A6A6A6; background: #fff; color: #fff; pointer-events: none; }
+.bpp-consent__box svg { display: none; margin: 2px auto 0; }
+.bpp-consent__input:checked + .bpp-consent__box { border-color: #0E1A70; background: #0E1A70; }
+.bpp-consent__input:checked + .bpp-consent__box svg { display: block; }
+.bpp-consent.has-error .bpp-consent__box { border: 2px solid #C62828; }
+
+.bpp-submit { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: center; -ms-flex-align: center; align-items: center; margin-top: 28px; }
+.bpp .bpp-submit .bpp-btn { min-width: 146px; }
+.bpp-submit__note { margin-left: 20px !important; font-size: 12px; font-weight: 700; line-height: 17px; color: #777; }
+
+.bpp-thanks { display: none; text-align: center; }
+.bpp-form.is-sent form { display: none; }
+.bpp-form.is-sent { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: center; -ms-flex-align: center; align-items: center; -webkit-box-pack: center; -ms-flex-pack: center; justify-content: center; }
+.bpp-form.is-sent .bpp-thanks { display: block; padding: 24px 0; }
+.bpp-thanks__badge { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: center; -ms-flex-align: center; align-items: center; -webkit-box-pack: center; -ms-flex-pack: center; justify-content: center; width: 88px; height: 88px; margin: 0 auto; background: #E7F6EC; color: #1B7F3B; }
+.bpp .bpp-thanks h2 { margin-top: 20px; outline: none; }
+.bpp .bpp-thanks__body { max-width: 440px; margin: 20px auto 0; font-size: 20px; color: #535859; }
+.bpp-thanks__rule { display: block; width: 120px; height: 1px; margin: 20px auto 0; background: rgba(83, 88, 89, 0.45); }
+.bpp .bpp-thanks__call { margin-top: 20px; color: #535859; }
+.bpp .bpp-thanks__call a { font-weight: 700; color: #071956; }
+.bpp .bpp-thanks__call a:hover { text-decoration: underline; }
+
+/* ---------- Footer ---------- */
+.bpp-band--footer { background: #071956; color: #fff; }
+.bpp-footer { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: center; -ms-flex-align: center; align-items: center; -webkit-box-pack: justify; -ms-flex-pack: justify; justify-content: space-between; min-height: 80px; }
+.bpp .bpp-footer__logo { width: 87px; height: 32px; }
+.bpp-footer__links { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: center; -ms-flex-align: center; align-items: center; font-size: 15px; font-weight: 500; line-height: 1.35; }
+.bpp .bpp-footer__links a { color: rgba(255, 255, 255, 0.85); }
+.bpp .bpp-footer__links a:hover { color: #fff; text-decoration: underline; }
+.bpp .bpp-footer__links > a { margin-right: 28px; }
+.bpp-footer__sep { display: block; width: 1px; height: 16px; margin-right: 28px; background: rgba(255, 255, 255, 0.3); }
+.bpp-footer__slash { margin: 0 6px; color: rgba(255, 255, 255, 0.4); }
+.bpp .bpp-footer__links a.bpp-footer__alt { color: rgba(255, 255, 255, 0.6); }
+
+/* ==========================================================================
+   981px to 1199px: same columns, smaller headline and printer
+   ========================================================================== */
+@media only screen and (min-width: 981px) and (max-width: 1199px) {
+  .bpp .bpp-hero__title { font-size: 112px; }
+  .bpp-hero__text { padding-top: 60px; padding-bottom: 60px; }
+  .bpp-hero__visual { height: 440px; }
+  .bpp-card { padding: 28px 28px 32px; }
+  .bpp .bpp-partner h2 { font-size: 38px; }
+  .bpp-form { padding: 40px; }
+}
+
+/* ==========================================================================
+   768px to 980px (tablet): the CMS columns stay side by side, so everything tightens
+   ========================================================================== */
+@media only screen and (min-width: 768px) and (max-width: 980px) {
+  .bpp-header { height: 72px; }
+  .bpp .bpp-logos__brother { width: 114px; height: 42px; }
+  .bpp .bpp-logos__partner { width: 120px; height: 38px; }
+  .bpp-logos__divider { height: 34px; margin: 0 22px; }
+
+  .bpp-band--hero { background-position: right 74px, 0 0; background-size: 76% 270px, auto; background-image: url("../assets/speed-lines.svg"), radial-gradient(circle 380px at 50% 240px, #D0EFFF 0%, #8FD7FF 100%); }
+  .bpp-hero__text { padding-top: 62px; padding-bottom: 48px; }
+  .bpp .bpp-hero__title { margin-left: 0; font-size: 84px; letter-spacing: 0; -webkit-mask-size: 4.624em 2.601em; mask-size: 4.624em 2.601em; -webkit-mask-position: -0.2806em -0.2618em; mask-position: -0.2806em -0.2618em; }
+  .bpp-hero__lead { margin-top: 30px !important; font-size: 17px; }
+  .bpp-hero__cta { margin-top: 28px; }
+  .bpp-hero__visual { height: 370px; margin-top: 24px; }
+
+  .bpp-band--advantages { padding: 72px 0 32px; }
+  .bpp .bpp-section-head h2 { margin-top: 14px; font-size: 40px; }
+  .bpp-section-head__bar { margin-top: 14px; }
+  .bpp-card-widget { padding-top: 40px; }
+  .bpp-card { padding: 24px 20px 28px; }
+  .bpp-card__icon { width: 56px; height: 56px; margin-bottom: 20px; }
+  .bpp .bpp-card h3 { font-size: 22px; }
+  .bpp .bpp-card p.bpp-card__body { margin-top: 10px; font-size: 16px; }
+
+  .bpp-band--contact { padding: 72px 0 24px; }
+  .bpp-partner { padding-top: 24px; }
+  .bpp .bpp-partner__logo { width: 202px; height: 64px; }
+  .bpp-partner .bpp-eyebrow { margin-top: 24px !important; }
+  .bpp .bpp-partner h2 { font-size: 32px; line-height: 1.15; }
+  .bpp .bpp-details { margin-top: 24px; }
+  .bpp-details__br { display: inline; }
+  .bpp-details__comma { display: none; }
+  .bpp .bpp-partner .bpp-btn { margin-top: 24px; }
+  .bpp-form { padding: 24px; }
+  .bpp .bpp-form h2 { font-size: 32px; }
+  .bpp-form h2 br { display: none; }
+  .bpp-alert, .bpp-fields { margin-top: 24px; }
+  .bpp-field { float: none; width: 100%; padding-bottom: 12px; }
+  .bpp-submit { margin-top: 24px; }
+}
+
+/* ==========================================================================
+   Up to 767px (mobile): the CMS columns stack
+   ========================================================================== */
+@media only screen and (max-width: 767px) {
+  /* 15px margins, as Bootstrap's on mobile */
+  .bpp-container, .bpp-band--hero .bpp-container { padding: 0 15px; }
+  .bpp-zone { margin: 0; }
+  .bpp [class*='mz-cms-col-'] { min-height: 0; }
+  .bpp-widget { padding-left: 0; padding-right: 0; }
+
+  .bpp-header { height: 64px; }
+  .bpp .bpp-logos__brother { width: 92px; height: 34px; }
+  .bpp .bpp-logos__partner { width: 95px; height: 30px; }
+  .bpp-logos__divider { height: 28px; margin: 0 14px; }
+
+  .bpp-band--hero { background-position: right bottom, 0 0; background-size: 155% 72vw, auto; background-image: url("../assets/speed-lines.svg"), radial-gradient(circle 372px at 50% 260px, #D0EFFF 0%, #8FD7FF 100%); }
+  .bpp-hero__text { padding-top: 48px; padding-bottom: 0; }
+  .bpp .bpp-hero__title { margin-left: 0; font-size: 21.5vw; letter-spacing: 0; -webkit-mask-size: 4.624em 2.601em; mask-size: 4.624em 2.601em; -webkit-mask-position: -0.28em -0.2655em; mask-position: -0.28em -0.2655em; }
+  .bpp-hero__lead { max-width: none; margin-top: 12px !important; font-size: 17px; }
+  .bpp-hero__cta { display: block; margin-top: 28px; text-align: center; }
+  .bpp .bpp-hero__cta .bpp-btn { display: block; width: 100%; }
+  .bpp-hero__call { margin: 12px 0 0 !important; }
+  /* 72vw tall: the hero crops about a quarter of the printer at the bottom */
+  .bpp-hero__visual { display: block; width: 78%; height: 72vw !important; margin: 25px auto 0; }
+
+  .bpp-band--advantages { padding: 56px 0 16px; }
+  .bpp .bpp-section-head h2 { margin-top: 12px; font-size: 28px; line-height: 1.15; }
+  .bpp-section-head h2 br { display: none; }
+  .bpp-section-head__bar { width: 48px; margin-top: 12px; }
+  .bpp-card-widget { padding-top: 0; padding-bottom: 16px; }
+  .bpp-zone--cards { padding-top: 36px; padding-bottom: 32px; }
+  .bpp .bpp-card { height: auto !important; }
+
+  .bpp-band--contact { padding: 56px 0 32px; }
+  .bpp-form-widget { padding-bottom: 48px; }
+  .bpp-form { padding: 24px; }
+  .bpp .bpp-form h2 { font-size: 24px; }
+  .bpp-form h2 br { display: none; }
+  .bpp-alert, .bpp-fields { margin-top: 24px; }
+  .bpp-field { float: none; width: 100%; padding-bottom: 12px; }
+  .bpp-submit { display: block; margin-top: 24px; }
+  .bpp .bpp-submit .bpp-btn { display: block; width: 100%; }
+  .bpp-submit__note { margin: 12px 0 0 !important; }
+  .bpp .bpp-thanks__body { font-size: 17px; }
+
+  .bpp-partner { padding-top: 0; padding-bottom: 0; }
+  .bpp .bpp-partner__logo { width: 189px; height: 60px; }
+  .bpp-partner .bpp-eyebrow { margin-top: 28px !important; }
+  .bpp .bpp-partner h2 { margin-top: 10px; font-size: 28px; line-height: 1.15; }
+  .bpp .bpp-partner__blurb { margin-top: 10px; }
+  .bpp .bpp-details { margin-top: 28px; }
+  .bpp-details__br { display: inline; }
+  .bpp-details__comma { display: none; }
+  .bpp .bpp-partner .bpp-btn { display: block; width: 100%; margin-top: 28px; }
+  .bpp-more-widget { padding-top: 48px; }
+
+  .bpp-footer { display: block; padding: 28px 0; text-align: center; }
+  .bpp .bpp-footer__logo { width: 82px; height: 30px; }
+  .bpp-footer__links { -webkit-box-pack: center; -ms-flex-pack: center; justify-content: center; margin-top: 16px; }
+  .bpp .bpp-footer__links > a { margin-right: 24px; }
+  .bpp-footer__sep { margin-right: 24px; }
+}
+
+/* Larger phones and small tablets in the stacked layout: cap the headline */
+@media only screen and (min-width: 481px) and (max-width: 767px) {
+  .bpp .bpp-hero__title { font-size: 104px; }
+}
+

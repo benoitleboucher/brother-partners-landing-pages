@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>MicroAge | Your Brother Preferred Partner</title>
+  <meta name="description" content="Brother printers built for the pace of business, backed by MicroAge, your local Brother Preferred Partner.">
+
+  <!-- brother.ca serves Catamaran in these four weights only (through Adobe Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Catamaran:wght@400;500;700;800&display=swap">
+
+  <!-- Prototype only: stands in for brother.ca's own CMS grid and global styles -->
+  <link rel="stylesheet" href="css/brotherca-base.css">
+  <!-- The page's own styles: the file to hand over -->
+  <link rel="stylesheet" href="css/partner-lp.css">
+  <!-- Prototype only: the black bar to switch between the versions of the design -->
+  <link rel="stylesheet" href="css/version-bar.css">
+</head>
+<body class="mz-staticpages partner-landing">
+
+<!-- Prototype only: not part of the page -->
+<nav class="version-bar" aria-label="Versions of this page">
+  <div class="version-bar__tabs">
+    <a class="version-bar__tab" href="../index.html">Sergiy's Version</a>
+    <a class="version-bar__tab is-current" href="index.html" aria-current="page">Benoit's Version</a>
+  </div>
+</nav>
+
+<!--
+  Structure, as a Kibo (Mozu) page would render it:
+
+    band (page template)  >  container  >  drop zone  >  mz-cms-row
+      >  mz-cms-col-N-12 (N columns out of 12)  >  mz-cms-block  >  mz-cms-content  >  widget HTML
+
+  Column splits used:  header 12  |  hero 7 + 5  |  contact 1 (empty) + 4 + 6 (pushed right) + 1 (empty), then 12
+                       advantages 12, then 4 + 4 + 4  |  footer 12
+  Below 768px the CMS grid stacks every column, in source order.
+-->
+<div class="bpp">
+
+  <!-- ====================== HEADER: 12 ====================== -->
+  <div class="bpp-band bpp-band--header">
+    <div class="bpp-container">
+      <div id="mz-drop-zone-partner-header" class="mz-drop-zone bpp-zone">
+        <div class="mz-cms-row">
+          <div class="mz-cms-col-12-12"><div class="mz-cms-block"><div class="mz-cms-content"><div class="mz-content-widget-wrap"><div class="mz-content-widget-inner-wrap">
+
+            <div class="bpp-widget">
+              <div class="bpp-header">
+                <div class="bpp-logos">
+                  <img class="bpp-logos__brother" src="assets/brother-logo-white.svg" width="130" height="48" alt="Brother, at your side">
+                  <span class="bpp-logos__divider"></span>
+                  <img class="bpp-logos__partner" src="assets/microage-logo-white.svg" width="139" height="44" alt="MicroAge">
+                </div>
+              </div>
+            </div>
+
+          </div></div></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================== HERO: 7 + 5 ====================== -->
+  <div class="bpp-band bpp-band--hero">
+    <div class="bpp-container">
+      <div id="mz-drop-zone-partner-hero" class="mz-drop-zone bpp-zone">
+        <div class="mz-cms-row">
+
+          <div class="mz-cms-col-7-12"><div class="mz-cms-block"><div class="mz-cms-content"><div class="mz-content-widget-wrap"><div class="mz-content-widget-inner-wrap">
+            <div class="bpp-widget bpp-hero__text">
+              <h1 class="bpp-hero__title">Business<br>Ready</h1>
+              <p class="bpp-hero__lead">Brother printers built for the pace of business, backed by MicroAge&rsquo;s local team. Less downtime, simpler purchasing and a print environment that just works.</p>
+              <div class="bpp-hero__cta">
+                <a class="bpp-btn" href="#bpp-contact">Contact Us</a>
+                <p class="bpp-hero__call">or call <a href="tel:+18002651722">1-800-265-1722</a></p>
+              </div>
+            </div>
+          </div></div></div></div></div>
+
+          <div class="mz-cms-col-5-12"><div class="mz-cms-block"><div class="mz-cms-content"><div class="mz-content-widget-wrap"><div class="mz-content-widget-inner-wrap">
+            <div class="bpp-widget">
+              <div class="bpp-hero__visual">
+                <img src="assets/printer-front.png" width="1100" height="1511" alt="Brother multifunction laser printer">
+              </div>
+            </div>
+          </div></div></div></div></div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================ CONTACT: 1 (empty) + 4 + 6 (pushed right) + 1 (empty), then 12 ================ -->
+  <!-- The two empty columns leave one grid column free on each side, so the section is narrower
+       than the rest of the page. The form comes first in the source, so it also comes first once
+       the columns stack on mobile, where the empty columns take no room. mz-cms-push-right (part of
+       the Kibo grid) floats the right-hand empty column, then the form, to the right on larger screens. -->
+  <div class="bpp-band bpp-band--contact" id="bpp-contact">
+    <div class="bpp-container">
+      <div id="mz-drop-zone-partner-contact" class="mz-drop-zone bpp-zone">
+        <div class="mz-cms-row">
+
+          <div class="mz-cms-col-1-12 mz-cms-push-right"></div>
+
+          <div class="mz-cms-col-6-12 mz-cms-push-right"><div class="mz-cms-block"><div class="mz-cms-content"><div class="mz-content-widget-wrap"><div class="mz-content-widget-inner-wrap">
+            <div class="bpp-widget bpp-form-widget">
+              <div class="bpp-form">
+
+                <form id="bpp-form" novalidate aria-labelledby="bpp-form-title">
+                  <h2 id="bpp-form-title">Looking for a printing solution? <br>We can help.</h2>
+                  <p class="bpp-form__intro">Connect with a local partner to learn more about printing solutions for your business.</p>
+
+                  <div class="bpp-alert" id="bpp-form-alert" role="alert">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    <span class="bpp-alert__text">Please fill in the required fields.</span>
+                  </div>
+
+                  <div class="bpp-fields">
+                    <div class="bpp-field" data-field="firstName">
+                      <label for="bpp-firstName">First name <span aria-hidden="true">*</span></label>
+                      <input class="bpp-input" type="text" id="bpp-firstName" name="firstName" placeholder="Jane" autocomplete="given-name" required>
+                      <p class="bpp-error" id="bpp-firstName-error"></p>
+                    </div>
+                    <div class="bpp-field" data-field="lastName">
+                      <label for="bpp-lastName">Last name <span aria-hidden="true">*</span></label>
+                      <input class="bpp-input" type="text" id="bpp-lastName" name="lastName" placeholder="Doe" autocomplete="family-name" required>
+                      <p class="bpp-error" id="bpp-lastName-error"></p>
+                    </div>
+                    <!-- Tells MicroAge which kind of lead this is: value "transactional" or "contractual" -->
+                    <fieldset class="bpp-field bpp-field--full bpp-choice" data-field="acquisition" id="bpp-acquisition" role="radiogroup" aria-labelledby="bpp-acquisition-legend">
+                      <legend id="bpp-acquisition-legend">How does your business get its printers? <span aria-hidden="true">*</span></legend>
+                      <div class="bpp-radio">
+                        <input class="bpp-radio__input" type="radio" id="bpp-acquisition-transactional" name="acquisition" value="transactional" required>
+                        <span class="bpp-radio__dot"></span>
+                        <label for="bpp-acquisition-transactional"><span class="bpp-radio__title">Transactional</span> <span class="bpp-radio__desc">We buy them as needed</span></label>
+                      </div>
+                      <div class="bpp-radio">
+                        <input class="bpp-radio__input" type="radio" id="bpp-acquisition-contractual" name="acquisition" value="contractual">
+                        <span class="bpp-radio__dot"></span>
+                        <label for="bpp-acquisition-contractual"><span class="bpp-radio__title">Contractual</span> <span class="bpp-radio__desc">Through a service or lease contract</span></label>
+                      </div>
+                      <p class="bpp-error" id="bpp-acquisition-error"></p>
+                    </fieldset>
+                    <div class="bpp-field bpp-field--full" data-field="company">
+                      <label for="bpp-company">Company <span aria-hidden="true">*</span></label>
+                      <input class="bpp-input" type="text" id="bpp-company" name="company" placeholder="Company name" autocomplete="organization" required>
+                      <p class="bpp-error" id="bpp-company-error"></p>
+                    </div>
+                    <div class="bpp-field" data-field="email">
+                      <label for="bpp-email">Email <span aria-hidden="true">*</span></label>
+                      <input class="bpp-input" type="email" id="bpp-email" name="email" placeholder="name@company.com" autocomplete="email" required>
+                      <p class="bpp-error" id="bpp-email-error"></p>
+                    </div>
+                    <div class="bpp-field" data-field="phone">
+                      <label for="bpp-phone">Phone</label>
+                      <input class="bpp-input" type="tel" id="bpp-phone" name="phone" placeholder="905-555-0123" autocomplete="tel">
+                    </div>
+                    <div class="bpp-field bpp-field--full" data-field="interest">
+                      <label for="bpp-interest">What are you interested in? (optional)</label>
+                      <textarea class="bpp-input" id="bpp-interest" name="interest" placeholder="Printers, toner, managed print services&hellip;"></textarea>
+                    </div>
+                  </div>
+
+                  <div class="bpp-consent" data-field="consent">
+                    <input class="bpp-consent__input" type="checkbox" id="bpp-consent" name="consent" required>
+                    <span class="bpp-consent__box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span>
+                    <label for="bpp-consent">I agree that my information is shared with MicroAge, a Brother Preferred Partner. <a href="#" class="bpp-dead-link">Privacy Policy</a></label>
+                    <p class="bpp-error" id="bpp-consent-error"></p>
+                  </div>
+
+                  <div class="bpp-submit">
+                    <button class="bpp-btn" type="submit" id="bpp-submit">Contact Us</button>
+                    <p class="bpp-submit__note">* Required fields</p>
+                  </div>
+                </form>
+
+                <div class="bpp-thanks" id="bpp-thanks" role="status">
+                  <span class="bpp-thanks__badge"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  <h2 id="bpp-thanks-title" tabindex="-1">Thank you!</h2>
+                  <p class="bpp-thanks__body">MicroAge will contact you within 1 business day.</p>
+                  <span class="bpp-thanks__rule"></span>
+                  <p class="bpp-thanks__call">Questions? <a href="tel:+18002651722">Call 1-800-265-1722</a></p>
+                </div>
+
+              </div>
+            </div>
+          </div></div></div></div></div>
+
+          <div class="mz-cms-col-1-12"></div>
+
+          <div class="mz-cms-col-4-12"><div class="mz-cms-block"><div class="mz-cms-content"><div class="mz-content-widget-wrap"><div class="mz-content-widget-inner-wrap">
+            <div class="bpp-widget bpp-partner">
+              <img class="bpp-partner__logo" src="assets/microage-logo-white.svg" width="227" height="72" alt="MicroAge">
+              <p class="bpp-eyebrow">Your local Brother partner</p>
+              <h2>MicroAge</h2>
+              <p class="bpp-partner__blurb">Being a Brother Preferred Partner lets us offer a wide range of high-quality Brother products at competitive prices, with local support to match.</p>
+              <ul class="bpp-details">
+                <li>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <address>223 Huron Road, Goderich, ON<br><a href="tel:+15195249863">519-524-9863</a></address>
+                </li>
+                <li>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <address>665 Philip Place, Kincardine, ON<br><a href="tel:+15193963274">519-396-3274</a></address>
+                </li>
+                <li>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <address>214 Josephine Street, Wingham, ON<br><a href="tel:+15193571554">519-357-1554</a></address>
+                </li>
+                <li>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  Toll-free <a href="tel:+18002651722">1-800-265-1722</a>
+                </li>
+                <li>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  <a href="mailto:orders@microagebasics.com">orders@microagebasics.com</a>
+                </li>
+                <li>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                  <a href="https://www.microagebasics.com" target="_blank" rel="noreferrer">www.microagebasics.com</a>
+                </li>
+              </ul>
+              <a class="bpp-btn bpp-btn--inverse" href="https://www.microagebasics.com" target="_blank" rel="noreferrer">Visit MicroAge website</a>
+            </div>
+          </div></div></div></div></div>
+
+        </div>
+
+        <!-- Second row, 12 columns: the "show more" link down to the advantages -->
+        <div class="mz-cms-row">
+          <div class="mz-cms-col-12-12"><div class="mz-cms-block"><div class="mz-cms-content"><div class="mz-content-widget-wrap"><div class="mz-content-widget-inner-wrap">
+            <div class="bpp-widget bpp-more-widget">
+              <a class="bpp-more" href="#bpp-benefits">
+                See the benefits
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="M12 4v15"/><path d="m18 13-6 6-6-6"/></svg>
+              </a>
+            </div>
+          </div></div></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================== ADVANTAGES: 12, then 4 + 4 + 4 ====================== -->
+  <div class="bpp-band bpp-band--advantages" id="bpp-benefits">
+    <div class="bpp-container">
+      <div id="mz-drop-zone-partner-advantages-heading" class="mz-drop-zone bpp-zone">
+        <div class="mz-cms-row">
+          <div class="mz-cms-col-12-12"><div class="mz-cms-block"><div class="mz-cms-content"><div class="mz-content-widget-wrap"><div class="mz-content-widget-inner-wrap">
+            <div class="bpp-widget bpp-section-head">
+              <p class="bpp-eyebrow">Why Brother + MicroAge</p>
+              <h2>Whatever you&rsquo;re looking for, <br>we&rsquo;re more than ready.</h2>
+              <span class="bpp-section-head__bar"></span>
+            </div>
+          </div></div></div></div></div>
+        </div>
+      </div>
+
+      <div id="mz-drop-zone-partner-advantages" class="mz-drop-zone bpp-zone bpp-zone--cards">
+        <div class="mz-cms-row">
+
+          <div class="mz-cms-col-4-12"><div class="mz-cms-block"><div class="mz-cms-content"><div class="mz-content-widget-wrap"><div class="mz-content-widget-inner-wrap">
+            <div class="bpp-widget bpp-card-widget">
+              <div class="bpp-card">
+                <span class="bpp-card__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                <p class="bpp-eyebrow">Looking for</p>
+                <h3>Built-in reliability?</h3>
+                <p class="bpp-card__body">Brother business printers are engineered for demanding daily workloads, so your team keeps printing, scanning and copying without the downtime.</p>
+              </div>
+            </div>
+          </div></div></div></div></div>
+
+          <div class="mz-cms-col-4-12"><div class="mz-cms-block"><div class="mz-cms-content"><div class="mz-content-widget-wrap"><div class="mz-content-widget-inner-wrap">
+            <div class="bpp-widget bpp-card-widget">
+              <div class="bpp-card">
+                <span class="bpp-card__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg></span>
+                <p class="bpp-eyebrow">Looking for</p>
+                <h3>Expert local service?</h3>
+                <p class="bpp-card__body">MicroAge&rsquo;s team is right here when you need it for setup, technical support and supplies, with people who know your print environment.</p>
+              </div>
+            </div>
+          </div></div></div></div></div>
+
+          <div class="mz-cms-col-4-12"><div class="mz-cms-block"><div class="mz-cms-content"><div class="mz-content-widget-wrap"><div class="mz-content-widget-inner-wrap">
+            <div class="bpp-widget bpp-card-widget">
+              <div class="bpp-card">
+                <span class="bpp-card__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg></span>
+                <p class="bpp-eyebrow">Looking for</p>
+                <h3>Exclusive pricing?</h3>
+                <p class="bpp-card__body">As a Brother Preferred Partner, MicroAge offers exclusive pricing on printers, toner and managed print services. Put your current print costs to the test.</p>
+              </div>
+            </div>
+          </div></div></div></div></div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================== FOOTER: 12 ====================== -->
+  <div class="bpp-band bpp-band--footer">
+    <div class="bpp-container">
+      <div id="mz-drop-zone-partner-footer" class="mz-drop-zone bpp-zone">
+        <div class="mz-cms-row">
+          <div class="mz-cms-col-12-12"><div class="mz-cms-block"><div class="mz-cms-content"><div class="mz-content-widget-wrap"><div class="mz-content-widget-inner-wrap">
+            <div class="bpp-widget">
+              <div class="bpp-footer">
+                <img class="bpp-footer__logo" src="assets/brother-logo-white.svg" width="87" height="32" alt="Brother, at your side">
+                <div class="bpp-footer__links">
+                  <a href="#" class="bpp-dead-link">Privacy</a>
+                  <a href="#" class="bpp-dead-link">Terms</a>
+                  <span class="bpp-footer__sep"></span>
+                  <span aria-current="true">EN</span>
+                  <span class="bpp-footer__slash" aria-hidden="true">/</span>
+                  <a href="#" class="bpp-dead-link bpp-footer__alt" lang="fr" aria-label="Fran&ccedil;ais">FR</a>
+                </div>
+              </div>
+            </div>
+          </div></div></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Same jQuery as brother.ca (3.7.1). On their site it is already loaded: do not load it twice. -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="js/partner-lp.js"></script>
+</body>
+</html>
