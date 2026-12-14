@@ -35,3 +35,10 @@
   .version-bar__word { display: none; }
   .version-bar__download { padding-right: 8px; }
 }
+/* The smallest phones: tighter, so the bar stays on one line */
+@media only screen and (max-width: 350px) {
+  .version-bar__tab,
+  .version-bar__tab:hover,
+  .version-bar__tab:focus { padding: 0 6px; }
+  .version-bar__download { padding-right: 6px; }
+}

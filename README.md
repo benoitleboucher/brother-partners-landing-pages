@@ -4,10 +4,10 @@ HTML prototypes of the landing pages for Brother Preferred Partners (resellers),
 
 | Partner | Version | Folder | Online |
 | --- | --- | --- | --- |
-| JBM Technology Solutions | Sergiy's | `en/brother-for-business/jbm/` | [open](https://brother-partners-landing-pages.pages.dev/en/brother-for-business/jbm/) |
-| JBM Technology Solutions | Benoit's | `en/brother-for-business/jbm/benoit/` | [open](https://brother-partners-landing-pages.pages.dev/en/brother-for-business/jbm/benoit/) |
-| MicroAge | Sergiy's | `en/brother-for-business/microage/` | [open](https://brother-partners-landing-pages.pages.dev/en/brother-for-business/microage/) |
-| MicroAge | Benoit's | `en/brother-for-business/microage/benoit/` | [open](https://brother-partners-landing-pages.pages.dev/en/brother-for-business/microage/benoit/) |
+| JBM Technology Solutions | Standard | `en/brother-for-business/jbm/` | [open](https://brother-partners-landing-pages.pages.dev/en/brother-for-business/jbm/) |
+| JBM Technology Solutions | Full Width | `en/brother-for-business/jbm/benoit/` | [open](https://brother-partners-landing-pages.pages.dev/en/brother-for-business/jbm/benoit/) |
+| MicroAge | Standard | `en/brother-for-business/microage/` | [open](https://brother-partners-landing-pages.pages.dev/en/brother-for-business/microage/) |
+| MicroAge | Full Width | `en/brother-for-business/microage/benoit/` | [open](https://brother-partners-landing-pages.pages.dev/en/brother-for-business/microage/benoit/) |
 
 Each page exists in two versions of the design, to compare them. The black bar at the top switches between the partners and between the two versions.
 
