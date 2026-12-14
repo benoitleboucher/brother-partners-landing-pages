@@ -87,8 +87,7 @@
 /* ---------- Advantages: 4 + 4 + 4 columns ---------- */
 .bpp-band--advantages { padding: 96px 0 56px; background: #fff; }
 .bpp-section-head { text-align: center; }
-.bpp-section-head .bpp-eyebrow { color: #00529C; }
-.bpp .bpp-section-head h2 { margin-top: 16px; font-size: 44px; font-weight: 800; line-height: 1.1; color: #071956; }
+.bpp .bpp-section-head h2 { font-size: 44px; font-weight: 800; line-height: 1.1; color: #071956; }
 .bpp-section-head__bar { display: block; width: 56px; height: 4px; margin: 16px auto 0; border-radius: 2px; background: #FF8B00; }
 /* bottom padding leaves room for the card shadow, which the CMS column would otherwise clip */
 .bpp-card-widget { padding-top: 56px; padding-bottom: 48px; }
@@ -159,7 +158,6 @@
 .bpp-radio__dot:after { content: ""; display: none; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #0E1A70; }
 .bpp-radio__input:checked + .bpp-radio__dot { border-color: #0E1A70; }
 .bpp-radio__input:checked + .bpp-radio__dot:after { display: block; }
-.bpp-choice.has-error .bpp-radio__dot { border: 2px solid #C62828; }
 
 .bpp-consent { position: relative; margin-top: 8px; padding-left: 32px; }
 .bpp .bpp-consent label { font-size: 14px; font-weight: 700; line-height: 1.45; color: #1D2021; cursor: pointer; }
@@ -239,7 +237,7 @@
   .bpp-hero__visual { height: 370px; margin-top: 24px; }
 
   .bpp-band--advantages { padding: 72px 0 32px; }
-  .bpp .bpp-section-head h2 { margin-top: 14px; font-size: 40px; }
+  .bpp .bpp-section-head h2 { font-size: 40px; }
   .bpp-section-head__bar { margin-top: 14px; }
   .bpp-card-widget { padding-top: 40px; }
   .bpp-card { padding: 24px 20px 28px; }
@@ -290,7 +288,7 @@
   .bpp-hero__visual { display: block; width: 78%; height: 72vw !important; margin: 25px auto 0; }
 
   .bpp-band--advantages { padding: 56px 0 16px; }
-  .bpp .bpp-section-head h2 { margin-top: 12px; font-size: 28px; line-height: 1.15; }
+  .bpp .bpp-section-head h2 { font-size: 28px; line-height: 1.15; }
   .bpp-section-head h2 br { display: none; }
   .bpp-section-head__bar { width: 48px; margin-top: 12px; }
   .bpp-card-widget { padding-top: 0; padding-bottom: 16px; }

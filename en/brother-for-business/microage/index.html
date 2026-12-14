@@ -135,11 +135,11 @@
                       <input class="bpp-input" type="text" id="bpp-lastName" name="lastName" placeholder="Doe" autocomplete="family-name" required>
                       <p class="bpp-error" id="bpp-lastName-error"></p>
                     </div>
-                    <!-- Tells MicroAge which kind of lead this is: value "transactional" or "contractual" -->
+                    <!-- Tells MicroAge which kind of lead this is: value "transactional" or "contractual". Optional. -->
                     <fieldset class="bpp-field bpp-field--full bpp-choice" data-field="acquisition" id="bpp-acquisition" role="radiogroup" aria-labelledby="bpp-acquisition-legend">
-                      <legend id="bpp-acquisition-legend">How does your business get its printers? <span aria-hidden="true">*</span></legend>
+                      <legend id="bpp-acquisition-legend">How does your business get its printers?</legend>
                       <div class="bpp-radio">
-                        <input class="bpp-radio__input" type="radio" id="bpp-acquisition-transactional" name="acquisition" value="transactional" required>
+                        <input class="bpp-radio__input" type="radio" id="bpp-acquisition-transactional" name="acquisition" value="transactional">
                         <span class="bpp-radio__dot"></span>
                         <label for="bpp-acquisition-transactional">We buy them as needed</label>
                       </div>
@@ -148,7 +148,6 @@
                         <span class="bpp-radio__dot"></span>
                         <label for="bpp-acquisition-contractual">Through a service or lease contract</label>
                       </div>
-                      <p class="bpp-error" id="bpp-acquisition-error"></p>
                     </fieldset>
                     <div class="bpp-field bpp-field--full" data-field="company">
                       <label for="bpp-company">Company <span aria-hidden="true">*</span></label>
@@ -257,7 +256,6 @@
         <div class="mz-cms-row">
           <div class="mz-cms-col-12-12"><div class="mz-cms-block"><div class="mz-cms-content"><div class="mz-content-widget-wrap"><div class="mz-content-widget-inner-wrap">
             <div class="bpp-widget bpp-section-head">
-              <p class="bpp-eyebrow">Why Brother + MicroAge</p>
               <h2>Whatever you&rsquo;re looking for, <br>we&rsquo;re more than ready.</h2>
               <span class="bpp-section-head__bar"></span>
             </div>

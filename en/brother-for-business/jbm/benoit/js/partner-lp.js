@@ -51,7 +51,7 @@
     var $card = $form.closest('.bpp-form');
     var $alert = $('#bpp-form-alert');
     var $submit = $('#bpp-submit');
-    var order = ['firstName', 'lastName', 'acquisition', 'company', 'email', 'consent'];
+    var order = ['firstName', 'lastName', 'company', 'email', 'consent'];
     var attempted = false;
     var sending = false;
 
@@ -59,16 +59,10 @@
       return $.trim($('#bpp-' + name).val());
     }
 
-    // "transactional" or "contractual", or '' when neither radio button is chosen
-    function acquisition() {
-      return $form.find('input[name="acquisition"]:checked').val() || '';
-    }
-
     function validate() {
       var errors = {};
       if (!value('firstName')) { errors.firstName = 'First name is required.'; }
       if (!value('lastName')) { errors.lastName = 'Last name is required.'; }
-      if (!acquisition()) { errors.acquisition = 'Please choose one of the two options.'; }
       if (!value('company')) { errors.company = 'Company is required.'; }
       if (!value('email')) { errors.email = 'Email is required.'; }
       else if (!EMAIL_RE.test(value('email'))) { errors.email = 'Please enter a valid email address.'; }
@@ -116,10 +110,7 @@
       var errors = validate();
       attempted = true;
       if (render(errors) > 0) {
-        var first = firstInvalid(errors);
-        // the radio group itself cannot take focus: focus its first button
-        var $target = first === 'acquisition' ? $form.find('input[name="acquisition"]').first() : $('#bpp-' + first);
-        $target.trigger('focus');
+        $('#bpp-' + firstInvalid(errors)).trigger('focus');
         return;
       }
       // Prototype only: nothing is sent. Wait a moment, then show the thank-you message.
