@@ -52,9 +52,9 @@
 .bpp .bpp-btn { display: inline-block; height: 52px; padding: 0 33px; border: 1px solid #071956; border-radius: 0; background: #071956; color: #fff; font-family: Catamaran, sans-serif; font-size: 17px; font-weight: 700; line-height: 50px; text-align: center; white-space: nowrap; cursor: pointer; -webkit-transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
 .bpp .bpp-btn:hover { background: #fff; border-color: #071956; color: #071956; }
 .bpp .bpp-btn[disabled], .bpp .bpp-btn[disabled]:hover { background: #071956; border-color: #071956; color: #fff; opacity: 0.7; cursor: progress; }
-/* Outline button on navy ("Visit JBM website"): 1px white border, like the primary button's */
-.bpp .bpp-btn--inverse { background: transparent; border-color: #fff; color: #fff; }
-.bpp .bpp-btn--inverse:hover { background: #fff; border-color: #fff; color: #071956; }
+/* Outline button on the pale grey of the contact section ("Visit JBM website"): 1px navy border; on hover, the primary button's colours */
+.bpp .bpp-btn--outline { background: transparent; border-color: #071956; color: #071956; }
+.bpp .bpp-btn--outline:hover { background: #071956; border-color: #071956; color: #fff; }
 
 /* ---------- Header: the two logos, in white, on navy ---------- */
 .bpp-band--header { background: #071956; }
@@ -105,28 +105,28 @@
 .bpp .bpp-card p.bpp-card__body { margin-top: 12px; color: #535859; }
 
 /* ---------- Contact: form on 7 columns (pushed right), partner on 5 ---------- */
-.bpp-band--contact { padding: 96px 0 40px; background-color: #091B58; background-image: linear-gradient(100deg, #091B58 0%, #07508E 100%); }
-.bpp-partner { padding-top: 48px; padding-bottom: 48px; color: #fff; }
+.bpp-band--contact { padding: 96px 0 40px; background: #F5F6F8; }
+.bpp-partner { padding-top: 48px; padding-bottom: 48px; color: #1D2021; }
 .bpp .bpp-partner__logo { display: block; width: 227px; height: 72px; }
-.bpp-partner .bpp-eyebrow { margin-top: 32px !important; color: #61B6E4; }
-.bpp .bpp-partner h2 { margin-top: 12px; font-size: 44px; font-weight: 800; line-height: 1.1; color: #fff; }
-.bpp .bpp-partner__blurb { margin-top: 12px; color: rgba(255, 255, 255, 0.8); }
+.bpp-partner .bpp-eyebrow { margin-top: 32px !important; color: #00529C; }
+.bpp .bpp-partner h2 { margin-top: 12px; font-size: 44px; font-weight: 800; line-height: 1.1; color: #071956; }
+.bpp .bpp-partner__blurb { margin-top: 12px; color: #535859; }
 .bpp .bpp-details { margin-top: 32px; }
-.bpp .bpp-details li { position: relative; padding-left: 32px; font-weight: 700; color: #fff; }
+.bpp .bpp-details li { position: relative; padding-left: 32px; font-weight: 700; color: #071956; }
 .bpp .bpp-details li + li { margin-top: 14px; }
-.bpp .bpp-details svg { position: absolute; left: 0; top: 3px; color: #61B6E4; }
+.bpp .bpp-details svg { position: absolute; left: 0; top: 3px; color: #00529C; }
 .bpp .bpp-details a:hover { text-decoration: underline; }
 .bpp-details__br { display: none; }
 .bpp .bpp-partner .bpp-btn { margin-top: 32px; }
 
 /* "See the benefits": a show-more link, centred under both columns, down to the advantages */
 .bpp-more-widget { text-align: center; }
-.bpp .bpp-more { display: inline-block; padding: 8px 16px; color: #fff; font-size: 17px; font-weight: 700; line-height: 1.3; }
-.bpp .bpp-more:hover { color: #fff; text-decoration: underline; }
+.bpp .bpp-more { display: inline-block; padding: 8px 16px; color: #071956; font-size: 17px; font-weight: 700; line-height: 1.3; }
+.bpp .bpp-more:hover { color: #071956; text-decoration: underline; }
 .bpp .bpp-more svg { margin: 6px auto 0; }
 
 .bpp-form-widget { padding-bottom: 48px; }
-.bpp-form { padding: 48px; background: #fff; -webkit-box-shadow: 0 18px 15px -3px rgba(0, 0, 0, 0.3); box-shadow: 0 18px 15px -3px rgba(0, 0, 0, 0.3); }
+.bpp-form { padding: 48px; border: 1px solid rgba(7, 25, 86, 0.1); background: #fff; -webkit-box-shadow: 0 12px 14px -2px rgba(7, 25, 86, 0.1); box-shadow: 0 12px 14px -2px rgba(7, 25, 86, 0.1); }
 /* The form follows brother.ca's own "Find a local reseller near you" form (brother.ca/en/business-printers):
    #0E1A70 heading, medium intro, small grey bold labels, 38px fields with a 1px #A6A6A6 border.
    Heading and intro sizes come from the mockups: heading ExtraBold 38px on
@@ -143,11 +143,6 @@
 .bpp .bpp-field label { margin-bottom: 5px; font-size: 12px; font-weight: 700; line-height: 17px; color: #777; }
 .bpp .bpp-input { display: block; width: 100%; height: 38px; padding: 4px 6px 4px 10px; border: 1px solid #A6A6A6; border-radius: 0; background: #fff; -webkit-box-shadow: none; box-shadow: none; color: #000; font-family: Catamaran, sans-serif; font-size: 16px; font-weight: 400; line-height: 22px; outline: none; -webkit-appearance: none; appearance: none; }
 .bpp textarea.bpp-input { height: 110px; padding: 8px 10px; resize: vertical; }
-/* brother.ca's placeholder is nearly black (#111). Ours are example values ("Jane", "Doe"),
-   so they stay grey to not look already filled in. */
-.bpp .bpp-input::-webkit-input-placeholder { color: #111; }
-.bpp .bpp-input::-moz-placeholder { color: #111; opacity: 1; }
-.bpp .bpp-input::placeholder { color: #111; opacity: 1; }
 .bpp .bpp-field.has-error .bpp-input { border-color: #C62828; -webkit-box-shadow: inset 0 0 0 1px #C62828; box-shadow: inset 0 0 0 1px #C62828; }
 .bpp-error { display: none; margin-top: 6px !important; font-size: 14px; line-height: 1.45; color: #C62828; }
 .has-error .bpp-error { display: block; }
