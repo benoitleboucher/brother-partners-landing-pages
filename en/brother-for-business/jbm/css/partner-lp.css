@@ -98,14 +98,14 @@
 .bpp-card-widget { padding-top: 56px; padding-bottom: 48px; }
 /* The CMS column clips its content (overflow: hidden), and the gutter is only 15px each side:
    the shadow has to stay within 15px sideways or it shows a hard vertical edge. */
-.bpp-card { padding: 36px 36px 40px; border: 1px solid rgba(7, 25, 86, 0.1); background: #fff; -webkit-box-shadow: 0 12px 14px -2px rgba(7, 25, 86, 0.1); box-shadow: 0 12px 14px -2px rgba(7, 25, 86, 0.1); }
+.bpp-card { padding: 36px 36px 40px; border: 1px solid rgba(7, 25, 86, 0.1); background: #fff; -webkit-box-shadow: 0 6px 7px -1px rgba(7, 25, 86, 0.05); box-shadow: 0 6px 7px -1px rgba(7, 25, 86, 0.05); }
 .bpp-card__icon { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: center; -ms-flex-align: center; align-items: center; -webkit-box-pack: center; -ms-flex-pack: center; justify-content: center; width: 64px; height: 64px; margin-bottom: 28px; background: rgba(97, 182, 228, 0.2); color: #00529C; }
 .bpp-card .bpp-eyebrow { color: #00529C; }
 .bpp .bpp-card h3 { margin-top: 4px; font-size: 26px; font-weight: 700; line-height: 1.2; color: #071956; }
 .bpp .bpp-card p.bpp-card__body { margin-top: 12px; color: #535859; }
 
 /* ---------- Contact: form on 7 columns (pushed right), partner on 5 ---------- */
-.bpp-band--contact { padding: 96px 0 40px; background: #F5F6F8; }
+.bpp-band--contact { padding: 96px 0 40px; background: #F4F7FA; }
 .bpp-partner { padding-top: 48px; padding-bottom: 48px; color: #1D2021; }
 .bpp .bpp-partner__logo { display: block; width: 227px; height: 72px; }
 .bpp-partner .bpp-eyebrow { margin-top: 32px !important; color: #00529C; }
@@ -126,7 +126,7 @@
 .bpp .bpp-more svg { margin: 6px auto 0; }
 
 .bpp-form-widget { padding-bottom: 48px; }
-.bpp-form { padding: 48px; border: 1px solid rgba(7, 25, 86, 0.1); background: #fff; -webkit-box-shadow: 0 12px 14px -2px rgba(7, 25, 86, 0.1); box-shadow: 0 12px 14px -2px rgba(7, 25, 86, 0.1); }
+.bpp-form { padding: 48px; background: #fff; -webkit-box-shadow: 0 6px 7px -1px rgba(7, 25, 86, 0.05); box-shadow: 0 6px 7px -1px rgba(7, 25, 86, 0.05); }
 /* The form follows brother.ca's own "Find a local reseller near you" form (brother.ca/en/business-printers):
    #0E1A70 heading, medium intro, small grey bold labels, 38px fields with a 1px #A6A6A6 border.
    Heading and intro sizes come from the mockups: heading ExtraBold 38px on
