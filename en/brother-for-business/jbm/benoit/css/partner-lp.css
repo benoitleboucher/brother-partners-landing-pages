@@ -77,8 +77,6 @@
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
   .bpp .bpp-hero__title { background-image: linear-gradient(90deg, #1A366E 3.6%, #205B8F 96%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
 }
-/* The cuts are hidden for now: delete this rule to show them again. */
-.bpp .bpp-hero__title { -webkit-mask-image: none; mask-image: none; }
 /* 22px Medium with a 110% line height; 17px on tablet and mobile (rules below), still Medium at 110% */
 .bpp-hero__lead { max-width: 621px; margin-top: 33px !important; font-size: 22px; font-weight: 500; line-height: 1.1; color: rgba(7, 25, 86, 0.85); }
 .bpp-hero__cta { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: center; -ms-flex-align: center; align-items: center; margin-top: 32px; }
