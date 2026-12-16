@@ -61,8 +61,8 @@
 .bpp-logos { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: center; -ms-flex-align: center; align-items: center; height: 100%; }
 .bpp .bpp-logos__brother { width: 130px; height: 48px; }
 .bpp .bpp-logos__partner { width: 139px; height: 44px; }
-/* a partner logo drawn as a flag (MicroAge) hangs from the top of the header */
-.bpp .bpp-logos__partner--flag { -ms-flex-item-align: start; align-self: flex-start; width: 96px; height: 72px; margin-left: 3px; }
+/* a larger box, for a partner logo drawn bigger than JBM's (MicroAge) */
+.bpp .bpp-logos__partner--large { width: 165px; height: 50px; }
 .bpp-logos__divider { display: block; width: 1px; height: 40px; margin: 0 28px; background: rgba(255, 255, 255, 0.3); }
 
 /* ---------- Hero: text on 7 columns, printer on 5 ---------- */
@@ -77,6 +77,8 @@
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
   .bpp .bpp-hero__title { background-image: linear-gradient(90deg, #1A366E 3.6%, #205B8F 96%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
 }
+/* The cuts are hidden for now: delete this rule to show them again. */
+.bpp .bpp-hero__title { -webkit-mask-image: none; mask-image: none; }
 /* 22px Medium with a 110% line height; 17px on tablet and mobile (rules below), still Medium at 110% */
 .bpp-hero__lead { max-width: 621px; margin-top: 33px !important; font-size: 22px; font-weight: 500; line-height: 1.1; color: rgba(7, 25, 86, 0.85); }
 .bpp-hero__cta { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: center; -ms-flex-align: center; align-items: center; margin-top: 32px; }
@@ -233,7 +235,7 @@
   .bpp-header { height: 72px; }
   .bpp .bpp-logos__brother { width: 114px; height: 42px; }
   .bpp .bpp-logos__partner { width: 120px; height: 38px; }
-  .bpp .bpp-logos__partner--flag { width: 79px; height: 59px; margin-left: 2px; }
+  .bpp .bpp-logos__partner--large { width: 143px; height: 43px; }
   .bpp-logos__divider { height: 34px; margin: 0 22px; }
 
   .bpp-band--hero { background-position: right 40px, -33% 40px, 0 0; background-size: 76% 270px, 76% 270px, auto; background-image: url("../assets/speed-lines.svg"), url("../assets/speed-lines.svg"), radial-gradient(circle 380px at 50% 240px, #D0EFFF 0%, #8FD7FF 100%); }
@@ -282,7 +284,7 @@
   .bpp-header { height: 64px; }
   .bpp .bpp-logos__brother { width: 92px; height: 34px; }
   .bpp .bpp-logos__partner { width: 95px; height: 30px; }
-  .bpp .bpp-logos__partner--flag { width: 70px; height: 52px; margin-left: 2px; }
+  .bpp .bpp-logos__partner--large { width: 113px; height: 34px; }
   .bpp-logos__divider { height: 28px; margin: 0 14px; }
 
   .bpp-band--hero { background-position: right 0 bottom 7.5vw, left 191% bottom 7.5vw, 0 0; background-size: 155% 70vw, 155% 70vw, auto; background-image: url("../assets/speed-lines.svg"), url("../assets/speed-lines.svg"), radial-gradient(circle 372px at 50% 260px, #D0EFFF 0%, #8FD7FF 100%); }
