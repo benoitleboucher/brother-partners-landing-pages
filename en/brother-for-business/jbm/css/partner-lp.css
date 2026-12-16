@@ -11,6 +11,9 @@
  *   - font weights are limited to the ones brother.ca serves for Catamaran: 400, 500, 700, 800;
  *   - square corners everywhere, like Brother's Canadian brand: no border-radius, except the
  *     round radio buttons, which keep their standard shape so they don't read as checkboxes.
+ *
+ * This is the standard version. The full width version is full-width.css, loaded after this file:
+ * without it, the page is the standard version.
  */
 
 /* ---------- Scope and resets ---------- */
@@ -53,8 +56,6 @@
 .bpp .bpp-btn:hover { background: #fff; border-color: #071956; color: #071956; }
 .bpp .bpp-btn[disabled], .bpp .bpp-btn[disabled]:hover { background: #071956; border-color: #071956; color: #fff; opacity: 0.7; cursor: progress; }
 /* Outline button on the pale grey of the contact section ("Visit JBM website"): 1px navy border; on hover, the primary button's colours */
-.bpp .bpp-btn--outline { background: transparent; border-color: #071956; color: #071956; }
-.bpp .bpp-btn--outline:hover { background: #071956; border-color: #071956; color: #fff; }
 
 /* ---------- Header: the two logos, in white, on navy ---------- */
 .bpp-band--header { background: #071956; }
@@ -62,8 +63,8 @@
 .bpp-logos { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: center; -ms-flex-align: center; align-items: center; height: 100%; }
 .bpp .bpp-logos__brother { width: 130px; height: 48px; }
 .bpp .bpp-logos__partner { width: 139px; height: 44px; }
-/* a larger box, for a partner logo drawn bigger than JBM's (MicroAge) */
-.bpp .bpp-logos__partner--large { width: 165px; height: 50px; }
+/* a partner logo that hangs from the top of the header, nearly as tall as it (MicroAge's crest) */
+.bpp .bpp-logos__partner--top { -ms-flex-item-align: start; align-self: flex-start; width: 239px; height: 82px; }
 .bpp-logos__divider { display: block; width: 1px; height: 40px; margin: 0 28px; background: rgba(255, 255, 255, 0.3); }
 
 /* ---------- Hero: text on 7 columns, printer on 5 ---------- */
@@ -117,7 +118,11 @@
 .bpp .bpp-details svg { position: absolute; left: 0; top: 3px; color: #00529C; }
 .bpp .bpp-details a:hover { text-decoration: underline; }
 .bpp-details__br { display: none; }
-.bpp .bpp-partner .bpp-btn { margin-top: 32px; }
+/* A partner's branches (MicroAge): the name and a red "+", which shows the address under it */
+.bpp .bpp-details__toggle { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.bpp .bpp-details__sign { margin-left: 2px; color: #CD2530; }
+.bpp .bpp-details__more { display: none; margin-top: 2px; font-weight: 400; }
+.bpp .bpp-details li.is-open .bpp-details__more { display: block; }
 
 /* "See the benefits": a show-more link, centred under both columns, down to the advantages */
 .bpp-more-widget { text-align: center; }
@@ -221,7 +226,7 @@
   .bpp-header { height: 72px; }
   .bpp .bpp-logos__brother { width: 114px; height: 42px; }
   .bpp .bpp-logos__partner { width: 120px; height: 38px; }
-  .bpp .bpp-logos__partner--large { width: 143px; height: 43px; }
+  .bpp .bpp-logos__partner--top { width: 196px; height: 67px; }
   .bpp-logos__divider { height: 34px; margin: 0 22px; }
 
   .bpp-band--hero { background-position: right 40px, -33% 40px, 0 0; background-size: 76% 270px, 76% 270px, auto; background-image: url("../assets/speed-lines.svg"), url("../assets/speed-lines.svg"), radial-gradient(circle 380px at 50% 240px, #D0EFFF 0%, #8FD7FF 100%); }
@@ -248,7 +253,6 @@
   .bpp .bpp-details { margin-top: 24px; }
   .bpp-details__br { display: inline; }
   .bpp-details__comma { display: none; }
-  .bpp .bpp-partner .bpp-btn { margin-top: 24px; }
   .bpp-form { padding: 24px; }
   .bpp .bpp-form h2 { font-size: 32px; }
   .bpp-form h2 br { display: none; }
@@ -270,7 +274,7 @@
   .bpp-header { height: 64px; }
   .bpp .bpp-logos__brother { width: 92px; height: 34px; }
   .bpp .bpp-logos__partner { width: 95px; height: 30px; }
-  .bpp .bpp-logos__partner--large { width: 113px; height: 34px; }
+  .bpp .bpp-logos__partner--top { width: 172px; height: 59px; }
   .bpp-logos__divider { height: 28px; margin: 0 14px; }
 
   .bpp-band--hero { background-position: right 0 bottom 7.5vw, left 191% bottom 7.5vw, 0 0; background-size: 155% 70vw, 155% 70vw, auto; background-image: url("../assets/speed-lines.svg"), url("../assets/speed-lines.svg"), radial-gradient(circle 372px at 50% 260px, #D0EFFF 0%, #8FD7FF 100%); }
@@ -311,7 +315,6 @@
   .bpp .bpp-details { margin-top: 28px; }
   .bpp-details__br { display: inline; }
   .bpp-details__comma { display: none; }
-  .bpp .bpp-partner .bpp-btn { display: block; width: 100%; margin-top: 28px; }
   .bpp-more-widget { padding-top: 48px; }
 
   .bpp-footer { display: block; padding: 28px 0; text-align: center; }

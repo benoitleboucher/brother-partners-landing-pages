@@ -12,7 +12,10 @@
  *   2. runs the contact form. PROTOTYPE: the form validates and shows the thank-you
  *      message, but sends nothing anywhere;
  *   3. scrolls smoothly to in-page anchors ("Contact Us", "See the benefits");
- *   4. shows the rest of the consent text, or only its first two lines (Show More / Show Less).
+ *   4. shows the rest of the consent text, or only its first two lines (Show More / Show Less);
+ *   5. shows a branch's address under its name, or hides it again (the red + / -), if the
+ *      partner's list has branches;
+ *   6. pushes the tracking events to Google Tag Manager's dataLayer (see section 6).
  */
 (function (window, $) {
   'use strict';
@@ -97,6 +100,11 @@
 
     function showThanks() {
       var firstName = value('firstName');
+      // Tracking: the form was sent. Only the type of customer, never what the visitor typed.
+      // On brother.ca, push it once the server has accepted the form.
+      track('lp_form_submit', {
+        lp_customer_type: $form.find('input[name="acquisition"]:checked').val() || 'not_answered'
+      });
       $card.css('min-height', $card.outerHeight() + 'px');   // keep the card the same size
       $('#bpp-thanks-title').text('Thank you, ' + firstName + '!');
       $card.addClass('is-sent');
@@ -153,10 +161,75 @@
     });
   }
 
+  /* ---------- 5. A partner's branches: the name, then the address on click ---------- */
+  function initBranches() {
+    $('.bpp').on('click', '.bpp-details__toggle', function () {
+      var isOpen = $(this).closest('li').toggleClass('is-open').hasClass('is-open');
+      $(this).attr('aria-expanded', String(isOpen)).find('.bpp-details__sign').text(isOpen ? '\u2212' : '+');
+      if (isOpen) { track('lp_address_expand', { lp_branch: $(this).attr('data-track-branch') || '' }); }
+    });
+  }
+
+  /* ---------- 6. Tracking: Google Tag Manager events ---------- */
+  // The GTM snippet is in the page (<head> and right after <body>), with a placeholder ID,
+  // GTM-XXXXXXX. This section only pushes events to window.dataLayer: GTM's triggers and tags
+  // decide what to do with them. Type dataLayer in the browser's console to see them.
+  //
+  // Every event carries lp_partner (the page's data-track-partner: "jbm", "microage"...).
+  //   lp_hero_view        the visitor arrives: the hero is on screen (once)
+  //   lp_scroll_50        the visitor has scrolled to the middle of the page (once)
+  //   lp_address_expand   a branch's address is opened (the red +); lp_branch: "goderich"...
+  //   lp_shop_click       a "Shop Now" link
+  //   lp_contact_click    the hero's "Contact Us" button
+  //   lp_phone_click      a phone number; lp_phone_id: "hero", "contact-list", "thank-you",
+  //                       or "branch-goderich", "branch-kincardine", "branch-wingham"...
+  //   lp_form_submit      the contact form was sent; lp_customer_type: "transactional",
+  //                       "contractual" or "not_answered" (the optional question)
+  // Links and buttons are marked in the page with data-track-event (and data-track-phone).
+  //
+  // No personal data, ever: never push a name, an email, a phone number the visitor typed, or
+  // the content of a field. GTM keeps the keys of one push for the next ones, so read
+  // lp_branch, lp_phone_id and lp_customer_type only on their own event.
+  function track(event, params) {
+    var data = { event: event, lp_partner: $('.bpp').attr('data-track-partner') || '' };
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push($.extend(data, params));
+  }
+
+  function initTracking() {
+    // Clicks on the marked links and buttons
+    $('.bpp').on('click', '[data-track-event]', function () {
+      var phone = $(this).attr('data-track-phone');
+      track($(this).attr('data-track-event'), phone ? { lp_phone_id: phone } : {});
+    });
+
+    // Arrival: the hero is at least half on screen
+    var hero = $('.bpp-band--hero')[0];
+    if (hero && 'IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) { return; }
+        observer.disconnect();
+        track('lp_hero_view');
+      }, { threshold: 0.5 });
+      observer.observe(hero);
+    } else {
+      track('lp_hero_view');
+    }
+
+    // Scroll to the middle: the bottom of the window passes half the page's height
+    $(window).on('scroll.bppTracking', function () {
+      if ($(window).scrollTop() + $(window).height() < $(document).height() / 2) { return; }
+      $(window).off('scroll.bppTracking');
+      track('lp_scroll_50');
+    });
+  }
+
   function init() {
+    initTracking();
     initAnchors();
     initForm();
     initConsentText();
+    initBranches();
     syncHeights();
     $(window).on('load resize orientationchange', syncHeights);
     if (document.fonts && document.fonts.ready) { document.fonts.ready.then(syncHeights); }

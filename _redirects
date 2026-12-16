@@ -1,0 +1,4 @@
+# The full width version used to have its own folder, benoit/: it is now the page itself
+/en/brother-for-business/:partner/benoit /en/brother-for-business/:partner/ 301
+/en/brother-for-business/:partner/benoit/ /en/brother-for-business/:partner/ 301
+/en/brother-for-business/:partner/benoit/* /en/brother-for-business/:partner/ 301

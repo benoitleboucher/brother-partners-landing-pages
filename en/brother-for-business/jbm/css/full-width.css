@@ -1,0 +1,49 @@
+/*
+ * Disable this file to go back to the standard version.
+ * (Remove its <link> from the page, or the file itself: nothing else depends on it.)
+ *
+ * The full width version of the Brother Preferred Partner landing page. It goes with
+ * partner-lp.css, the standard version, and must be loaded after it: it only changes some of its
+ * rules, with the same selectors. Same rules of writing as partner-lp.css: everything scoped under
+ * .bpp, plain CSS only.
+ *   - the coloured bands (hero, contact, footer) run the full width of the screen, instead of
+ *     stopping at 1440px; their content stays on the grid, centred, 1380px wide at most;
+ *   - over 1440px, the hero's speed lines stay attached to the printer up to the edge of the screen;
+ *   - rounded corners: pill buttons, 24px on the form (20px on mobile), 20px on the advantage
+ *     cards, 8px on the fields and the alert, 4px on the checkbox, round icon badges, 2px on the
+ *     orange bar under the section titles.
+ */
+
+/* ---------- Page frame: the coloured bands run the full width of the screen ---------- */
+.bpp-band--hero, .bpp-band--contact, .bpp-band--footer { max-width: none; }
+
+/* ---------- Rounded corners ---------- */
+.bpp .bpp-btn { border-radius: 999px; }
+.bpp-section-head__bar { border-radius: 2px; }
+.bpp-card { border-radius: 20px; }
+.bpp-card__icon { border-radius: 50%; }
+.bpp-form { border-radius: 24px; }
+.bpp-alert { border-radius: 8px; }
+.bpp .bpp-input { border-radius: 8px; }
+.bpp-consent__box { border-radius: 4px; }
+.bpp-thanks__badge { border-radius: 50%; }
+
+/* ==========================================================================
+   Over 1440px: the hero fills the screen while its text and printer stay on the grid.
+   Both sets of speed lines keep the size and place they have at 1440px, so they always come out of
+   the printer; speed-lines-edge.svg carries the right one on to the edge of the screen. The halo
+   grows with the screen.
+   ========================================================================== */
+@media only screen and (min-width: 1441px) {
+  .bpp-band--hero { position: relative; background-image: radial-gradient(circle 47.4vw at 50% 352px, #D0EFFF 0%, #8FD7FF 100%); background-position: 0 0; background-size: auto; }
+  .bpp-band--hero:before { content: ""; position: absolute; top: -15px; left: 50%; width: 1604px; height: 520px; margin-left: -884px; background: url("../assets/speed-lines.svg") no-repeat 0 0, url("../assets/speed-lines.svg") no-repeat 452px 0; background-size: 1152px 520px; }
+  .bpp-band--hero:after { content: ""; position: absolute; top: -15px; right: 0; left: 50%; height: 520px; margin-left: 720px; background: url("../assets/speed-lines-edge.svg") no-repeat 0 0; background-size: 100% 100%; }
+  .bpp-band--hero .bpp-container { position: relative; z-index: 1; }
+}
+
+/* ==========================================================================
+   Mobile: up to 767px
+   ========================================================================== */
+@media only screen and (max-width: 767px) {
+  .bpp-form { border-radius: 20px; }
+}

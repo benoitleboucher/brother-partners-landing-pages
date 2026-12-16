@@ -24,17 +24,20 @@
   }
 
   function readme() {
-    var current = document.querySelectorAll('.version-bar__tab.is-current');
     return [
       'Brother Preferred Partner landing page',
-      document.title.split(' | ')[0] + ', ' + current[current.length - 1].textContent,
+      document.title.split(' | ')[0] + ', full width version',
       'Downloaded from ' + location.origin + location.pathname,
       '',
       'Open index.html in a browser to see the page. It needs an internet connection for jQuery and',
       'the Catamaran font.',
       '',
       'index.html               the page, laid out on the CMS\'s 12-column grid',
-      'css/partner-lp.css       the styles of the page, all scoped under .bpp: the file to integrate',
+      'css/partner-lp.css       the styles of the page, all scoped under .bpp: the file to integrate.',
+      '                         On its own, it gives the standard version',
+      'css/full-width.css       the full width version: the coloured bands across the whole screen',
+      '                         and rounded corners. Loaded last, after partner-lp.css. Remove its',
+      '                         <link> from index.html to go back to the standard version',
       'css/brotherca-base.css   PROTOTYPE ONLY: stands in for the grid and the global styles that',
       '                         brother.ca already provides. Do not ship it',
       'js/partner-lp.js         the behaviour of the page. Needs jQuery only; the comment at the top',
@@ -44,6 +47,26 @@
       '- The contact form is simulated: it checks the fields and shows the thank-you message, but',
       '  sends nothing.',
       '- The page carries a "noindex" tag: remove it when the page goes live.',
+      '',
+      'Tracking (Google Tag Manager)',
+      '- The GTM snippet is in the <head> and right after <body>, with a placeholder container ID,',
+      '  GTM-XXXXXXX: replace it with the real one (find and replace). Until then the browser',
+      '  reports gtm.js as not found (404), which is expected. If brother.ca already loads GTM on',
+      '  every page, keep the site\'s snippet and drop the page\'s.',
+      '- js/partner-lp.js (section 6) pushes these events to window.dataLayer, each with',
+      '  lp_partner ("jbm", "microage"...):',
+      '    lp_hero_view        arrival on the page, the hero on screen (once)',
+      '    lp_scroll_50        scrolled to the middle of the page (once)',
+      '    lp_address_expand   a branch\'s address opened with the red +; lp_branch',
+      '    lp_shop_click       a "Shop Now" link',
+      '    lp_contact_click    the hero\'s "Contact Us" button',
+      '    lp_phone_click      a phone number; lp_phone_id ("hero", "contact-list", "thank-you",',
+      '                        "branch-goderich"...)',
+      '    lp_form_submit      the form was sent; lp_customer_type ("transactional", "contractual"',
+      '                        or "not_answered")',
+      '- The tracked links and buttons carry data-track-* attributes in index.html.',
+      '- No personal data is pushed: nothing the visitor types.',
+      '- To see the events: open the browser\'s console and type dataLayer.',
       ''
     ].join('\r\n');
   }
