@@ -68,10 +68,11 @@
 .bpp-logos__divider { display: block; width: 1px; height: 40px; margin: 0 28px; background: rgba(255, 255, 255, 0.3); }
 
 /* ---------- Hero: text on 7 columns, printer on 5 ---------- */
-/* The speed lines are drawn twice: one set comes out on the right of the printer and runs to the
-   edge of the band, the same set moved to the left comes out on its left. The printer hides where
-   the second set ends (about 68% of the band on desktop and tablet, half of it on mobile). */
-.bpp-band--hero { overflow: hidden; background-color: #8ED7FF; background-image: url("../assets/speed-lines.svg"), url("../assets/speed-lines.svg"), radial-gradient(circle 682px at 50% 352px, #D0EFFF 0%, #8FD7FF 100%); background-repeat: no-repeat, no-repeat, no-repeat; background-position: right -15px, -57% -15px, 0 0; background-size: 80% 520px, 80% 520px, auto; }
+/* Two sets of speed lines. On the right of the printer, plain bars (speed-lines-right.svg, stretched)
+   run from behind the printer to the edge of the band. On its left, pointed lines (speed-lines.svg)
+   come out of the printer, which hides where they end (about 68% of the band on desktop and tablet,
+   half of it on mobile). */
+.bpp-band--hero { overflow: hidden; background-color: #8ED7FF; background-image: url("../assets/speed-lines-right.svg"), url("../assets/speed-lines.svg"), radial-gradient(circle 682px at 50% 352px, #D0EFFF 0%, #8FD7FF 100%); background-repeat: no-repeat, no-repeat, no-repeat; background-position: right -15px, -57% -15px, 0 0; background-size: 23.75% 520px, 80% 520px, auto; }
 .bpp-hero__text { padding-top: 74px; padding-bottom: 69px; }
 /* The cuts in "Business Ready" are a mask, drawn here as a data URI: browsers refuse a mask file that
    comes from another domain (a CDN) or from the disk, and the headline would disappear. */
@@ -232,7 +233,7 @@
   .bpp .bpp-logos__partner--top { width: 192px; height: 62px; }
   .bpp-logos__divider { height: 34px; margin: 0 22px; }
 
-  .bpp-band--hero { background-position: right 40px, -33% 40px, 0 0; background-size: 76% 270px, 76% 270px, auto; background-image: url("../assets/speed-lines.svg"), url("../assets/speed-lines.svg"), radial-gradient(circle 380px at 50% 240px, #D0EFFF 0%, #8FD7FF 100%); }
+  .bpp-band--hero { background-position: right 40px, -33% 40px, 0 0; background-size: 21.25% 270px, 76% 270px, auto; background-image: url("../assets/speed-lines-right.svg"), url("../assets/speed-lines.svg"), radial-gradient(circle 380px at 50% 240px, #D0EFFF 0%, #8FD7FF 100%); }
   .bpp-hero__text { padding-top: 62px; padding-bottom: 48px; }
   .bpp .bpp-hero__title { margin-left: 0; font-size: 84px; letter-spacing: 0; -webkit-mask-size: 4.624em 2.601em; mask-size: 4.624em 2.601em; -webkit-mask-position: -0.2806em -0.2618em; mask-position: -0.2806em -0.2618em; }
   .bpp-hero__lead { margin-top: 30px !important; font-size: 17px; }
@@ -280,7 +281,7 @@
   .bpp .bpp-logos__partner--top { width: 170px; height: 55px; }
   .bpp-logos__divider { height: 28px; margin: 0 14px; }
 
-  .bpp-band--hero { background-position: right 0 bottom 7.5vw, left 191% bottom 7.5vw, 0 0; background-size: 155% 70vw, 155% 70vw, auto; background-image: url("../assets/speed-lines.svg"), url("../assets/speed-lines.svg"), radial-gradient(circle 372px at 50% 260px, #D0EFFF 0%, #8FD7FF 100%); }
+  .bpp-band--hero { background-position: right 0 bottom 7.5vw, left 191% bottom 7.5vw, 0 0; background-size: 47.9% 70vw, 155% 70vw, auto; background-image: url("../assets/speed-lines-right.svg"), url("../assets/speed-lines.svg"), radial-gradient(circle 372px at 50% 260px, #D0EFFF 0%, #8FD7FF 100%); }
   .bpp-hero__text { padding-top: 48px; padding-bottom: 0; }
   .bpp .bpp-hero__title { margin-left: 0; font-size: 21.5vw; letter-spacing: 0; -webkit-mask-size: 4.624em 2.601em; mask-size: 4.624em 2.601em; -webkit-mask-position: -0.28em -0.2655em; mask-position: -0.28em -0.2655em; }
   .bpp-hero__lead { max-width: none; margin-top: 12px !important; font-size: 17px; }

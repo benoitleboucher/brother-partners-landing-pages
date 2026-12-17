@@ -34,7 +34,7 @@ Plain HTML, CSS and jQuery, with no build step. The folder paths are the page ad
 `css/full-width.css` holds everything that makes the full width version, and nothing else:
 
 - the coloured bands (hero, contact, footer) run the full width of the screen instead of stopping at 1440px, while their content stays on the grid;
-- over 1440px, the hero's speed lines stay attached to the printer up to the edge of the screen (`assets/speed-lines-edge.svg`);
+- over 1440px, the hero's speed lines stay attached to the printer, and the bars on its right run to the edge of the screen (`assets/speed-lines-right.svg`, stretched);
 - rounded corners: pill buttons, form, advantage cards, fields, alert, checkbox, icon badges.
 
 It is loaded last, after `css/partner-lp.css`, and only overrides some of its rules, with the same selectors. To go back to the standard version (square corners, bands capped at 1440px), remove its `<link>` from the page: nothing else depends on it.

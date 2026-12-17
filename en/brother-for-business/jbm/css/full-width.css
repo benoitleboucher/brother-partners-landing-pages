@@ -8,7 +8,8 @@
  * .bpp, plain CSS only.
  *   - the coloured bands (hero, contact, footer) run the full width of the screen, instead of
  *     stopping at 1440px; their content stays on the grid, centred, 1380px wide at most;
- *   - over 1440px, the hero's speed lines stay attached to the printer up to the edge of the screen;
+ *   - over 1440px, the hero's speed lines stay attached to the printer, and the bars on its right run
+ *     to the edge of the screen;
  *   - rounded corners: pill buttons, 24px on the form (20px on mobile), 20px on the advantage
  *     cards, 8px on the fields and the alert, 4px on the checkbox, round icon badges, 2px on the
  *     orange bar under the section titles.
@@ -30,14 +31,14 @@
 
 /* ==========================================================================
    Over 1440px: the hero fills the screen while its text and printer stay on the grid.
-   Both sets of speed lines keep the size and place they have at 1440px, so they always come out of
-   the printer; speed-lines-edge.svg carries the right one on to the edge of the screen. The halo
-   grows with the screen.
+   The pointed speed lines on the left keep the size and place they have at 1440px, so they always
+   come out of the printer; the bars on its right start behind the printer, where they start at
+   1440px, and run to the edge of the screen. The halo grows with the screen.
    ========================================================================== */
 @media only screen and (min-width: 1441px) {
   .bpp-band--hero { position: relative; background-image: radial-gradient(circle 47.4vw at 50% 352px, #D0EFFF 0%, #8FD7FF 100%); background-position: 0 0; background-size: auto; }
-  .bpp-band--hero:before { content: ""; position: absolute; top: -15px; left: 50%; width: 1604px; height: 520px; margin-left: -884px; background: url("../assets/speed-lines.svg") no-repeat 0 0, url("../assets/speed-lines.svg") no-repeat 452px 0; background-size: 1152px 520px; }
-  .bpp-band--hero:after { content: ""; position: absolute; top: -15px; right: 0; left: 50%; height: 520px; margin-left: 720px; background: url("../assets/speed-lines-edge.svg") no-repeat 0 0; background-size: 100% 100%; }
+  .bpp-band--hero:before { content: ""; position: absolute; top: -15px; left: 50%; width: 1152px; height: 520px; margin-left: -884px; background: url("../assets/speed-lines.svg") no-repeat 0 0; background-size: 1152px 520px; }
+  .bpp-band--hero:after { content: ""; position: absolute; top: -15px; right: 0; left: 50%; height: 520px; margin-left: 378px; background: url("../assets/speed-lines-right.svg") no-repeat 0 0; background-size: 100% 100%; }
   .bpp-band--hero .bpp-container { position: relative; z-index: 1; }
 }
 
