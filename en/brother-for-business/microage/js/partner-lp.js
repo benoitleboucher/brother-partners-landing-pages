@@ -11,7 +11,7 @@
  *      neighbours (the CMS grid uses floats, which cannot do that on their own);
  *   2. runs the contact form. PROTOTYPE: the form validates and shows the thank-you
  *      message, but sends nothing anywhere;
- *   3. scrolls smoothly to in-page anchors ("Contact Us", "See the benefits");
+ *   3. scrolls smoothly to in-page anchors ("Contact Us", "See the Benefits");
  *   4. shows the rest of the consent text, or only its first two lines (Show More / Show Less);
  *   5. shows a branch's address under its name, or hides it again (the red + / -), if the
  *      partner's list has branches;

@@ -125,7 +125,7 @@
 .bpp .bpp-details__more { display: none; margin-top: 2px; font-weight: 400; }
 .bpp .bpp-details li.is-open .bpp-details__more { display: block; }
 
-/* "See the benefits": a show-more link, centred under both columns, down to the advantages */
+/* "See the Benefits": a show-more link, centred under both columns, down to the advantages */
 .bpp-more-widget { text-align: center; }
 .bpp .bpp-more { display: inline-block; padding: 8px 16px; color: #071956; font-size: 17px; font-weight: 700; line-height: 1.3; }
 .bpp .bpp-more:hover { color: #071956; text-decoration: underline; }
