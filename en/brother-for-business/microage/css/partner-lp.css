@@ -109,8 +109,9 @@
 /* ---------- Contact: form on 7 columns (pushed right), partner on 5 ---------- */
 .bpp-band--contact { padding: 96px 0 40px; background: #F4F7FA; }
 .bpp-partner { padding-top: 48px; padding-bottom: 48px; color: #1D2021; }
-.bpp .bpp-partner__logo { display: block; width: 227px; height: 72px; }
-.bpp-partner .bpp-eyebrow { margin-top: 32px !important; color: #00529C; }
+/* The partner's logo shows on mobile only: from 768px up the column starts with the eyebrow */
+.bpp .bpp-partner__logo { display: none; }
+.bpp-partner .bpp-eyebrow { margin-top: 0 !important; color: #00529C; }
 .bpp .bpp-partner h2 { margin-top: 12px; font-size: 44px; font-weight: 800; line-height: 1.1; color: #071956; }
 .bpp .bpp-partner__blurb { margin-top: 12px; color: #535859; }
 .bpp .bpp-details { margin-top: 32px; }
@@ -251,8 +252,6 @@
 
   .bpp-band--contact { padding: 72px 0 24px; }
   .bpp-partner { padding-top: 24px; }
-  .bpp .bpp-partner__logo { width: 202px; height: 64px; }
-  .bpp-partner .bpp-eyebrow { margin-top: 24px !important; }
   .bpp .bpp-partner h2 { font-size: 32px; line-height: 1.15; }
   .bpp .bpp-details { margin-top: 24px; }
   .bpp-details__br { display: inline; }
@@ -312,7 +311,7 @@
   .bpp .bpp-thanks__body { font-size: 17px; }
 
   .bpp-partner { padding-top: 0; padding-bottom: 0; }
-  .bpp .bpp-partner__logo { width: 189px; height: 60px; }
+  .bpp .bpp-partner__logo { display: block; width: 189px; height: 60px; }
   .bpp-partner .bpp-eyebrow { margin-top: 28px !important; }
   .bpp .bpp-partner h2 { margin-top: 10px; font-size: 28px; line-height: 1.15; }
   .bpp .bpp-partner__blurb { margin-top: 10px; }
