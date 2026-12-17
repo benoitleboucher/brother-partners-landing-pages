@@ -204,8 +204,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                       <p class="bpp-error" id="bpp-email-error"></p>
                     </div>
                     <div class="bpp-field" data-field="phone">
-                      <label for="bpp-phone">Phone</label>
-                      <input class="bpp-input" type="tel" id="bpp-phone" name="phone" autocomplete="tel">
+                      <label for="bpp-phone">Phone <span aria-hidden="true">*</span></label>
+                      <input class="bpp-input" type="tel" id="bpp-phone" name="phone" autocomplete="tel" required>
+                      <p class="bpp-error" id="bpp-phone-error"></p>
                     </div>
                     <div class="bpp-field bpp-field--full" data-field="interest">
                       <label for="bpp-interest">What are you interested in? (optional)</label>

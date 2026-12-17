@@ -55,7 +55,7 @@
     var $card = $form.closest('.bpp-form');
     var $alert = $('#bpp-form-alert');
     var $submit = $('#bpp-submit');
-    var order = ['firstName', 'lastName', 'company', 'email', 'consent'];
+    var order = ['firstName', 'lastName', 'company', 'email', 'phone', 'consent'];
     var attempted = false;
     var sending = false;
 
@@ -70,6 +70,7 @@
       if (!value('company')) { errors.company = 'Company is required.'; }
       if (!value('email')) { errors.email = 'Email is required.'; }
       else if (!EMAIL_RE.test(value('email'))) { errors.email = 'Please enter a valid email address.'; }
+      if (!value('phone')) { errors.phone = 'Phone is required.'; }
       if (!$('#bpp-consent').prop('checked')) { errors.consent = 'Please confirm your consent to continue.'; }
       return errors;
     }
