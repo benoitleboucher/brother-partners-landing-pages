@@ -120,9 +120,9 @@
 .bpp .bpp-details svg { position: absolute; left: 0; top: 3px; color: #00529C; }
 .bpp .bpp-details a:hover { text-decoration: underline; }
 .bpp-details__br { display: none; }
-/* A partner's branches (MicroAge): the name and a red "+", which shows the address under it */
+/* A partner's branches (MicroAge): the name and an orange "+" (the orange of the section bars), which shows the address under it */
 .bpp .bpp-details__toggle { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
-.bpp .bpp-details__sign { margin-left: 2px; color: #CD2530; }
+.bpp .bpp-details__sign { margin-left: 2px; color: #FF8B00; }
 .bpp .bpp-details__more { display: none; margin-top: 2px; font-weight: 400; }
 .bpp .bpp-details li.is-open .bpp-details__more { display: block; }
 
