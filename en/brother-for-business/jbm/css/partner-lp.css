@@ -321,9 +321,7 @@
   .bpp-details__comma { display: none; }
   .bpp-more-widget { padding-top: 48px; }
 
-  .bpp-footer { display: block; padding: 28px 0; text-align: center; }
   .bpp .bpp-footer__logo { width: 82px; height: 30px; }
-  .bpp-footer__links { margin-top: 16px; }
 }
 
 /* Larger phones and small tablets in the stacked layout: cap the headline */
